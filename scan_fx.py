@@ -38,17 +38,15 @@ SECTION_TITLE = 'голоса из сетей'   # заголовок нужно
 SECTION_TERMINATOR = 'источник'     # маркер завершающего раздела «Источники», закрывающий нужный раздел
 
 # вес фразы и агрегация анализа
-WEIGHT_SCALE = 100           # веса приходят в диапазоне 0..99; нормируем делением на 100
-DEFAULT_WEIGHT = 15          # вес по умолчанию: «подозрительно», но не определяюще
-REPEAT_CAP = 3               # насыщение повторов одной фразы в ячейке (min(count, cap))
+WEIGHT_SCALE = 100           # веса приходят в диапазоне 0..99
+DEFAULT_WEIGHT = 50          # вес по умолчанию: нейтрально (лог-оддсы 0)
+REPEAT_CAP = 3               # насыщение повторов одной фразы в тексте
 WINDOW_MONTHS = 6            # окно агрегации: полгода по умолчанию
 FIRST_YEAR = 2024            # выпуск №1 = январь 2024, далее ежемесячно
 
-# структурная оценка текста (записи)
-DECISIVE_WEIGHT = 90         # вес фразы, при котором она считается «определяющей»
-DIVERSE_MIN = 2              # сколько РАЗНЫХ фраз в тексте = «разнотипные»
-TEXT_SMALL = 900             # объём текста (симв.), ниже которого он «маленький»
-TEXT_LARGE = 4000            # объём текста, выше которого он «большой»
+# оценка «слоп-подобности» текста/автора (аддитивно, в лог-оддсах)
+LEN_REF = 3500.0             # опорная длина текста: за длину сверх неё сигнал «разбавляется»
+CHAR_REF = 20000.0           # опорный объём автора за окно для нормировки на плодовитость
 
 # ------------------------------------------------------------- текстовые утилиты
 def normalize_line(t):
@@ -379,21 +377,44 @@ def parse_phrase(line):
     return weight, line, is_regex
 
 
-def combined_score(items):
-    """Комбинированный вес ячейки по списку (вес 0..99, число_повторов).
+def sigmoid(x):
+    """Логистическая функция R -> (0,1) без переполнений."""
+    if x >= 0:
+        z = math.exp(-x)
+        return 1.0 / (1.0 + z)
+    z = math.exp(x)
+    return z / (1.0 + z)
 
-    Вклад каждой фразы: c_i = 1 - (1 - w_i)^k,  w_i = вес / 100,
-    k = min(повторы, REPEAT_CAP) — повторение насыщается.
-    Итог по всем фразам (noisy-OR): S = 1 - ∏(1 - c_i). Диапазон 0..1.
+
+def logit_w(w):
+    """Вес фразы (0..99) -> лог-оддсы свидетельства ln(w/(100-w)).
+
+    w=50 — нейтрально (0); w>50 — свидетельство в пользу «слопа», w<50 — против.
     """
-    prod = 1.0
-    for w, cnt in items:
-        p = min(max(w, 0), 99) / float(WEIGHT_SCALE)
-        if p <= 0 or cnt <= 0:
-            continue
-        contrib = 1 - (1 - p) ** min(cnt, REPEAT_CAP)
-        prod *= (1 - contrib)
-    return max(0.0, min(1.0, 1 - prod))
+    p = min(max(w, 1), 99) / float(WEIGHT_SCALE)
+    return math.log(p / (1.0 - p))
+
+
+def dedup_hits(hits):
+    """Схлопывает перекрывающиеся совпадения (синонимы-дубли регэкспов) в одно.
+
+    Совпадения одного текста, чьи диапазоны пересекаются, считаются одним
+    наблюдением; в кластере остаётся максимальный вес (при равенстве — первое).
+    """
+    hs = sorted(hits, key=lambda h: (h['ms'], h['me']))
+    clusters = []
+    for h in hs:
+        if clusters and h['ms'] < clusters[-1]['me']:
+            c = clusters[-1]
+            c['me'] = max(c['me'], h['me'])
+            if h['weight'] > c['weight']:
+                c.update(weight=h['weight'], source=h['source'],
+                         pattern=h['pattern'], first_page=h['first_page'])
+        else:
+            clusters.append({'ms': h['ms'], 'me': h['me'], 'weight': h['weight'],
+                             'source': h['source'], 'pattern': h['pattern'],
+                             'first_page': h['first_page']})
+    return clusters
 
 
 def issue_date(inv):
@@ -417,47 +438,31 @@ def issue_date(inv):
             'window': f'{year}-{tag}{win}'}
 
 
-def structure_factor(length, distinct, occ, decisive):
-    """Множитель структуры текста (объём × рисунок шаблонов), 0..1.
+def text_evidence(length, occurrences):
+    """Свидетельство одного текста в лог-оддсах (может быть отрицательным).
 
-    Исчерпывающая классификация сигнатуры фраз в тексте; порядок ветвей:
-    «разнотипные» -> «определяющая» -> «однотипные» -> «одиночный».
-    Каждый текст хотя бы с одним совпадением попадает ровно в одну ветвь.
-
-    Уровни (маленький текст / большой текст), между ними — плавная
-    логистическая интерполяция по объёму:
-      разнотипные  (>= 2 разных фраз)           0.90 / 0.95
-      определяющая (одна фраза весом >= порога)  0.95 / 0.70
-      однотипные   (одна фраза, >= 2 повторов)   0.75 / 0.70
-      одиночный    (одна фраза, 1 повтор)        0.55 / 0.50
+    occurrences — список (вес, число_повторов) уже дедуплицированных фраз.
+    Каждый повтор (до REPEAT_CAP) даёт logit_w(вес); длинный текст «разбавляет»
+    сигнал — вычитается ln(1 + length/LEN_REF).
     """
-    if distinct >= DIVERSE_MIN:
-        v_small, v_large = 0.90, 0.95
-    elif decisive:
-        v_small, v_large = 0.95, 0.70
-    elif occ >= 2:
-        v_small, v_large = 0.75, 0.70
-    else:
-        v_small, v_large = 0.55, 0.50
-
-    small = 1.0 / (1.0 + math.exp((length - TEXT_SMALL) / 250.0))
-    large = 1.0 / (1.0 + math.exp((TEXT_LARGE - length) / 500.0))
-    mid = max(0.0, 1.0 - small - large)
-    denom = small + mid + large or 1.0
-    small, mid, large = small / denom, mid / denom, large / denom
-    v_mid = (v_small + v_large) / 2.0
-    return small * v_small + mid * v_mid + large * v_large
+    ev = 0.0
+    for w, cnt in occurrences:
+        ev += logit_w(w) * min(cnt, REPEAT_CAP)
+    ev -= math.log1p(length / LEN_REF)
+    return ev
 
 
 def build_summary(hits, issues):
     """Сводка по автору × временному окну.
 
-    Комбинированный вес = веса фраз × «структура» текста:
+    Оценка строится аддитивно в лог-оддсах (без нетривиального «плато» наверху):
       1. совпадение относится к своей записи (тексту) с объёмом в символах;
-      2. weight-сигнал текста = noisy-OR по фразам (повторы насыщаются);
-      3. structure_factor(объём, разные_фразы, повторы, определяющая) — множитель структуры;
-      4. вклад текста = weight-сигнал × structure_factor;
-      5. вклад ячейки (автор×окно) = noisy-OR по вкладам всех текстов автора.
+      2. перекрывающиеся совпадения внутри текста дедуплицируются (dedup_hits);
+      3. свидетельство текста = Σ logit(вес_i) за каждый повтор (до REPEAT_CAP)
+         минус разбавление ln(1 + длина/LEN_REF);
+      4. свидетельство ячейки = Σ свидетельств текстов минус нормировка
+         на объём автора ln(1 + суммарные_символы/CHAR_REF);
+      5. score = сигмойд(свидетельство ячейки) ∈ (0,1); 0.5 — граница «нейтрально».
     """
     finfo = {inv['file']: (inv, issue_date(inv)) for inv in issues}
     hits_by_file = {}
@@ -481,79 +486,73 @@ def build_summary(hits, issues):
     cells = []
     for (author, window) in sorted(groups.keys()):
         g = groups[(author, window)]
-        contributions = []
+        ev_texts = 0.0
         for t in g['texts']:
             if not t['hits']:
                 continue
+            clusters = dedup_hits(t['hits'])
             ph = {}
-            for h in t['hits']:
-                d = ph.setdefault(h['source'], {'pattern': h['pattern'], 'weight': h['weight'],
+            for c in clusters:
+                d = ph.setdefault(c['source'], {'pattern': c['pattern'], 'weight': c['weight'],
                                                 'count': 0})
                 d['count'] += 1
-            wsig = combined_score([(d['weight'], d['count']) for d in ph.values()])
             distinct = len(ph)
             occ = sum(d['count'] for d in ph.values())
-            decisive = any(d['weight'] >= DECISIVE_WEIGHT for d in ph.values())
-            sf = structure_factor(t['len'], distinct, occ, decisive)
-            t.update({'phrase_score': wsig, 'structure': sf, 'contribution': wsig * sf,
+            ev = text_evidence(t['len'], [(d['weight'], d['count']) for d in ph.values()])
+            t.update({'evidence': ev, 'phrase_prob': sigmoid(ev),
                       'distinct': distinct, 'matches': occ})
-            contributions.append(t['contribution'])
-        prod = 1.0
-        for c in contributions:
-            prod *= (1 - c)
-        score = 1 - prod
+            ev_texts += ev
+
+        matched = [t for t in g['texts'] if t['hits']]
+        if not matched:
+            continue
+        total_chars = sum(t['len'] for t in g['texts'])
+        ev_cell = ev_texts - math.log1p(total_chars / CHAR_REF)
+        score = sigmoid(ev_cell)
 
         ph_all = {}
         for t in g['texts']:
-            for h in t['hits']:
-                d = ph_all.setdefault(h['source'], {'pattern': h['pattern'], 'weight': h['weight'],
+            for c in dedup_hits(t['hits']):
+                d = ph_all.setdefault(c['source'], {'pattern': c['pattern'], 'weight': c['weight'],
                                                     'count': 0, 'pages': [], 'issues': set()})
                 d['count'] += 1
-                if h['first_page']:
-                    d['pages'].append(h['first_page'])
-                d['issues'].add(h['issue_file'])
+                if c['first_page']:
+                    d['pages'].append(c['first_page'])
+                d['issues'].add(t['issue'])
         detail = [{'pattern': d['pattern'], 'weight': d['weight'], 'count': d['count'],
                    'pages': sorted(d['pages']), 'issues': sorted(d['issues'])}
                   for d in ph_all.values()]
         detail.sort(key=lambda x: (-x['weight'], -x['count']))
-        matched = [t for t in g['texts'] if t['hits']]
         cells.append({
             'author': author, 'window': window, 'year': g['year'],
             'window_index': g['window_index'], 'window_start': g['window_start'],
             'score': round(score, 4), 'score_pct': round(score * 100, 1),
+            'evidence': round(ev_cell, 3),
             'matches': sum(d['count'] for d in ph_all.values()),
             'distinct_phrases': len(ph_all),
             'matched_texts': len(matched),
             'matched_chars': sum(t['len'] for t in matched),
             'total_texts': len(g['texts']),
-            'total_chars': sum(t['len'] for t in g['texts']),
+            'total_chars': total_chars,
             'phrases': detail,
             'texts': [{'issue': t['issue'], 'len': t['len'], 'matches': t['matches'],
                        'distinct': t['distinct'],
-                       'phrase_score': round(t['phrase_score'], 4),
-                       'structure': round(t['structure'], 4),
-                       'contribution': round(t['contribution'], 4),
+                       'evidence': round(t['evidence'], 3),
+                       'phrase_prob': round(t['phrase_prob'], 4),
                        'patterns': sorted({h['pattern'] for h in t['hits']})}
                       for t in matched],
         })
     cells.sort(key=lambda c: (-c['score'], c['author']))
     return {
         'meta': {
-            'formula': 'вклад текста = noisy-OR(фразы)×structure_factor(объём,разнообразие); '
-                       'ячейка = noisy-OR по текстам',
-            'weight_scale': '0..99, нормируется делением на 100',
+            'formula': 'score = сигмойд( Σ лог-оддс фраз − разбавление по длине текста '
+                       '− нормировка на объём автора ); вес w:NN ∈ 0..99, w=50 — нейтрально',
+            'weight_scale': '0..99; logit = ln(вес/(100-вес))',
             'default_weight': DEFAULT_WEIGHT,
             'repeat_cap': REPEAT_CAP,
             'window_months': WINDOW_MONTHS,
-            'decisive_weight': DECISIVE_WEIGHT,
-            'diverse_min': DIVERSE_MIN,
-            'text_small': TEXT_SMALL, 'text_large': TEXT_LARGE,
-            'structure_levels': {
-                'разнотипные': {'small': 0.90, 'large': 0.95},
-                'определяющая': {'small': 0.95, 'large': 0.70},
-                'однотипные': {'small': 0.75, 'large': 0.70},
-                'одиночный': {'small': 0.55, 'large': 0.50},
-            },
+            'len_ref': LEN_REF,
+            'char_ref': CHAR_REF,
             'windows': sorted({w for _, w in groups.keys()}),
             'authors': sorted({a for a, _ in groups.keys()}),
             'issues': sorted({h['issue_file'] for h in hits}),
@@ -650,11 +649,12 @@ def main():
     with open(base + '.summary.csv', 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f)
         w.writerow(['author', 'window', 'year', 'window_index', 'score', 'score_pct',
-                    'matches', 'distinct_phrases', 'matched_texts', 'matched_chars',
-                    'total_texts', 'total_chars', 'top_phrase'])
+                    'evidence', 'matches', 'distinct_phrases', 'matched_texts',
+                    'matched_chars', 'total_texts', 'total_chars', 'top_phrase'])
         for c in summary['cells']:
             w.writerow([c['author'], c['window'], c['year'], c['window_index'],
-                        c['score'], c['score_pct'], c['matches'], c['distinct_phrases'],
+                        c['score'], c['score_pct'], c['evidence'],
+                        c['matches'], c['distinct_phrases'],
                         c['matched_texts'], c['matched_chars'],
                         c['total_texts'], c['total_chars'],
                         c['phrases'][0]['pattern'] if c['phrases'] else ''])
