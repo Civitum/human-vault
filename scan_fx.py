@@ -25,6 +25,10 @@ AUTH_GAP_RIGHT = 35         # близость к правому краю кол
 AUTH_MAX_LEN = 60
 ENTR_MAX_LEN = 60
 
+# раздел, по которому ведётся анализ; все остальные разделы выпуска исключаются
+SECTION_TITLE = 'голоса из сетей'   # заголовок нужного раздела (сравнивается в нижнем регистре)
+SECTION_TERMINATOR = 'источник'     # маркер завершающего раздела «Источники», закрывающий нужный раздел
+
 # вес фразы и агрегация анализа
 WEIGHT_SCALE = 100           # веса приходят в диапазоне 0..99; нормируем делением на 100
 DEFAULT_WEIGHT = 15          # вес по умолчанию: «подозрительно», но не определяюще
@@ -233,6 +237,22 @@ def analyze_pdf(path):
 
     search = '\n'.join(sg.text for sg in segments)
 
+    # границы нужного раздела (например, «Голоса из Сетей») — анализируется только он.
+    # Раздел открывается своим заголовком HEAD и закрывается следующим HEAD-терминатором
+    # («Источники»). Галереи художников («Художник …», «***» и т.п.) внутри раздела его
+    # не прерывают — они не содержат маркер терминатора.
+    heads = [e for e in merged if e.type == 'HEAD']
+    section = None
+    for i, e in enumerate(heads):
+        if norm(e.text).startswith(SECTION_TITLE):
+            sec_end = len(search)
+            for e2 in heads[i + 1:]:
+                if SECTION_TERMINATOR in norm(e2.text):
+                    sec_end = e2.pos
+                    break
+            section = {'start': e.pos, 'end': sec_end, 'title': e.text}
+            break
+
     # записи (тексты) между границами раздела/подзаголовка/автора:
     # каждая запись закрывается своим AUTH (если есть), поэтому автор = следующая граница-AUTH
     bounds = [e for e in merged if e.type in ('HEAD', 'ENTR', 'AUTH')]
@@ -246,6 +266,13 @@ def analyze_pdf(path):
                         'author': author,
                         'header': b.text if b.type in ('HEAD', 'ENTR') else ''})
 
+    # оставляем только записи внутри нужного раздела (вне его — не анализируем)
+    if section:
+        entries = [en for en in entries
+                   if en['start'] >= section['start'] and en['end'] <= section['end']]
+    else:
+        entries = []
+
     return {
         'file': os.path.basename(path),
         'banner': banner,
@@ -255,6 +282,7 @@ def analyze_pdf(path):
         'search_norm': norm(search),
         'events': merged,
         'entries': entries,
+        'section': section,
         'pages': len(doc),
     }
 
@@ -561,16 +589,22 @@ def main():
             print(f'  пропуск {fn}: {ex}', file=sys.stderr)
             continue
         issues.append(inv)
+        if not inv['section']:
+            print(f'  предупреждение: раздел «{SECTION_TITLE}» не найден в {fn}', file=sys.stderr)
         print(f'{fn}: страниц={inv["pages"]} заголовков='
               f'{sum(1 for e in inv["events"] if e.type == "HEAD")} '
               f'авторов={sum(1 for e in inv["events"] if e.type == "AUTH")} '
-              f'подзаголовков={sum(1 for e in inv["events"] if e.type == "ENTR")}')
+              f'подзаголовков={sum(1 for e in inv["events"] if e.type == "ENTR")} '
+              f'записей_в_разделе={len(inv["entries"])}')
 
     all_hits = []
     for inv in issues:
         dt = issue_date(inv)
         for ei, e in enumerate(entries):
             for ms, me in find_hits(inv, e['re']):
+                # учитываем только совпадения внутри нужного раздела
+                if not inv['section'] or not (inv['section']['start'] <= ms < inv['section']['end']):
+                    continue
                 at = attribute(inv, ms)
                 pieces = quote_pieces(inv, ms, me)
                 all_hits.append({
