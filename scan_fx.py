@@ -5,13 +5,14 @@ scan_fx.py — одноразовый инструмент поиска фраз
 Что делает:
   * разбирает выпуски (PDF) с двухколоночной вёрсткой,
   * ищет фразы из списка (файл phrases.txt),
+  * ищет «супер-сигналы» «не просто X — это/а Y» (файл super_signals_data.txt),
   * для каждого совпадения строит окружающую цитату (±N знаков, метки pages),
   * определяет статью (заголовок раздела) и автора (жирная короткая строка
     в конце записи, выровненная по правому краю колонки),
   * сохраняет удобный HTML-отчёт (+ отчёт в JSON для дальнейшего использования).
 
-Запуск:  python3 scan_fx.py [папка_с_pdf] [файл_фраз] [html_отчёт]
-По умолчанию: phantabar phrases.txt report.html
+Запуск:  python3 scan_fx.py [папка_с_pdf] [файл_фраз] [html_отчёт] [файл_супер-сигналов]
+По умолчанию: phantabar phrases.txt report.html super_signals_data.txt
 
 Зависимости: pip install pymupdf
 """
@@ -47,6 +48,7 @@ FIRST_YEAR = 2024            # выпуск №1 = январь 2024, далее
 # оценка «слоп-подобности» текста/автора (аддитивно, в лог-оддсах)
 LEN_REF = 3500.0             # опорная длина текста: за длину сверх неё сигнал «разбавляется»
 CHAR_REF = 20000.0           # опорный объём автора за окно для нормировки на плодовитость
+SUPER_LOGIT = 6.0            # супер-сигнал «не просто X — это/а Y»: сильнее любой фразы
 
 # ------------------------------------------------------------- текстовые утилиты
 def normalize_line(t):
@@ -343,6 +345,61 @@ def quote_pieces(inv, start, end):
 def find_hits(inv, pattern):
     return [(m.start(), m.end()) for m in pattern.finditer(inv['search_norm'])]
 
+
+# ------------------------------------------------------------- супер-сигналы
+SUPER_RE = re.compile(
+    r'(?:это\s+(?:уже\s+)?)?не\s+просто\s+'
+    r'(?P<left>[^.!?\n]{1,140}?)'
+    r'(?:\s*[—–-]\s*|\s*,\s*)(?:это|а)\s*(?:уже\s+)?'
+    r'(?P<right>[^.!?\n]{1,220}?)'
+    r'(?=[.!?\n]|$)'
+)
+
+
+def load_super_signals(path):
+    """Читает файл супер-сигналов: секции [left]/[right] со списками фрагментов.
+
+    Возвращает (левые, правые) — списки пар (подпись, регэксп).
+    Строка без «re:» компилируется как \\b<фрагмент>\\w* (словоформы), её текст —
+    подпись; строка с «re:» компилируется как есть.
+    """
+    left, right, cur = [], [], None
+    with open(path, encoding='utf-8') as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            if line.startswith('[') and line.endswith(']'):
+                name = line[1:-1].strip().lower()
+                cur = left if name == 'left' else (right if name == 'right' else None)
+                continue
+            if cur is None:
+                continue
+            raw = ' '.join(line.split())
+            if raw[:3].lower() == 're:':
+                frag, label = raw[3:], raw[3:]
+            else:
+                frag = r'\b' + re.escape(norm(raw)) + r'\w*'
+                label = norm(raw)
+            cur.append((label, re.compile(frag)))
+    return left, right
+
+
+def super_matches(text, left_terms, right_terms):
+    """Супер-сигналы: «не просто X — это/а Y», где X из левого списка, Y из правого.
+
+    Возвращает список (start, end, левый_текст, правый_текст, лев_подпись, прав_подпись).
+    """
+    res = []
+    for m in SUPER_RE.finditer(text):
+        ls, rs = m.group('left'), m.group('right')
+        lname = next((name for name, rx in left_terms if rx.search(ls)), None)
+        rname = next((name for name, rx in right_terms if rx.search(rs)), None)
+        if lname and rname:
+            res.append((m.start(), m.end(),
+                        ' '.join(ls.split()), ' '.join(rs.split()), lname, rname))
+    return res
+
 # ------------------------------------------------------------- вспомогательные
 def esc(s):
     return htmlmod.escape(s, quote=False)
@@ -409,11 +466,13 @@ def dedup_hits(hits):
             c['me'] = max(c['me'], h['me'])
             if h['weight'] > c['weight']:
                 c.update(weight=h['weight'], source=h['source'],
-                         pattern=h['pattern'], first_page=h['first_page'])
+                         pattern=h['pattern'], first_page=h['first_page'],
+                         super=h.get('super', False))
         else:
             clusters.append({'ms': h['ms'], 'me': h['me'], 'weight': h['weight'],
                              'source': h['source'], 'pattern': h['pattern'],
-                             'first_page': h['first_page']})
+                             'first_page': h['first_page'],
+                             'super': h.get('super', False)})
     return clusters
 
 
@@ -441,13 +500,13 @@ def issue_date(inv):
 def text_evidence(length, occurrences):
     """Свидетельство одного текста в лог-оддсах (может быть отрицательным).
 
-    occurrences — список (вес, число_повторов) уже дедуплицированных фраз.
-    Каждый повтор (до REPEAT_CAP) даёт logit_w(вес); длинный текст «разбавляет»
+    occurrences — список (лог-оддсы_фразы, число_повторов) уже дедуплицированных
+    фраз. Каждый повтор (до REPEAT_CAP) складывается; длинный текст «разбавляет»
     сигнал — вычитается ln(1 + length/LEN_REF).
     """
     ev = 0.0
-    for w, cnt in occurrences:
-        ev += logit_w(w) * min(cnt, REPEAT_CAP)
+    for lg, cnt in occurrences:
+        ev += lg * min(cnt, REPEAT_CAP)
     ev -= math.log1p(length / LEN_REF)
     return ev
 
@@ -494,11 +553,12 @@ def build_summary(hits, issues):
             ph = {}
             for c in clusters:
                 d = ph.setdefault(c['source'], {'pattern': c['pattern'], 'weight': c['weight'],
-                                                'count': 0})
+                                                'super': c['super'], 'count': 0})
                 d['count'] += 1
             distinct = len(ph)
             occ = sum(d['count'] for d in ph.values())
-            ev = text_evidence(t['len'], [(d['weight'], d['count']) for d in ph.values()])
+            ev = text_evidence(t['len'], [(SUPER_LOGIT if d['super'] else logit_w(d['weight']),
+                                           d['count']) for d in ph.values()])
             t.update({'evidence': ev, 'phrase_prob': sigmoid(ev),
                       'distinct': distinct, 'matches': occ})
             ev_texts += ev
@@ -514,13 +574,14 @@ def build_summary(hits, issues):
         for t in g['texts']:
             for c in dedup_hits(t['hits']):
                 d = ph_all.setdefault(c['source'], {'pattern': c['pattern'], 'weight': c['weight'],
-                                                    'count': 0, 'pages': [], 'issues': set()})
+                                                    'super': c['super'], 'count': 0,
+                                                    'pages': [], 'issues': set()})
                 d['count'] += 1
                 if c['first_page']:
                     d['pages'].append(c['first_page'])
                 d['issues'].add(t['issue'])
-        detail = [{'pattern': d['pattern'], 'weight': d['weight'], 'count': d['count'],
-                   'pages': sorted(d['pages']), 'issues': sorted(d['issues'])}
+        detail = [{'pattern': d['pattern'], 'weight': d['weight'], 'super': d['super'],
+                   'count': d['count'], 'pages': sorted(d['pages']), 'issues': sorted(d['issues'])}
                   for d in ph_all.values()]
         detail.sort(key=lambda x: (-x['weight'], -x['count']))
         cells.append({
@@ -567,6 +628,7 @@ def main():
     pdf_dir = sys.argv[1] if len(sys.argv) > 1 else 'phantabar'
     phrases_file = sys.argv[2] if len(sys.argv) > 2 else 'phrases.txt'
     out_html = sys.argv[3] if len(sys.argv) > 3 else 'report.html'
+    super_file = sys.argv[4] if len(sys.argv) > 4 else 'super_signals_data.txt'
 
     if not os.path.exists(pdf_dir):
         sys.exit(f'Папка с PDF не найдена: {pdf_dir}')
@@ -583,6 +645,20 @@ def main():
                             'is_regex': is_regex, 're': rx})
     if not entries:
         sys.exit('Список фраз пуст. Формат строки: [w:NN ]re:РЕГУЛЯРКА, вес 0..99 опционален.')
+
+    # супер-сигналы (самый сильный тип) — отдельный файл данных, не phrases.txt
+    super_entries, left_rx, right_rx = [], [], []
+    if os.path.exists(super_file):
+        left_rx, right_rx = load_super_signals(super_file)
+        if left_rx and right_rx:
+            super_entries.append({
+                'source': 'SUPER',
+                'weight': 99,
+                'pattern': 'супер-сигнал: «не просто X — это/а Y» (обыденное → грандиозное/катастрофическое)',
+                'is_regex': False, 're': None,
+            })
+    else:
+        print(f'  файл супер-сигналов не найден: {super_file}', file=sys.stderr)
 
     files = [f for f in os.listdir(pdf_dir) if f.lower().endswith('.pdf')]
     files.sort(key=lambda f: int(re.match(r'(\d+)', f).group(1)) if re.match(r'(\d+)', f) else 0)
@@ -626,15 +702,37 @@ def main():
                     'first_page': pieces[0]['page'] if pieces else None,
                     'pieces': pieces, **at,
                 })
+        # супер-сигналы «не просто X — это/а Y»
+        for sup_i, sup in enumerate(super_entries):
+            for ms, me, ls, rs, ln, rn in super_matches(inv['search_norm'], left_rx, right_rx):
+                if not inv['section'] or not (inv['section']['start'] <= ms < inv['section']['end']):
+                    continue
+                at = attribute(inv, ms)
+                pieces = quote_pieces(inv, ms, me)
+                all_hits.append({
+                    'idx': len(entries) + sup_i,
+                    'source': f'SUPER: {ln} → {rn}',
+                    'pattern': f'не просто «{ls}» — это «{rs}»',
+                    'weight': sup['weight'], 'super': True,
+                    'issue_file': inv['file'],
+                    'issue_label': issue_label(inv['banner'], inv['file']),
+                    'year': dt['year'], 'month': dt['month'],
+                    'window_index': dt['window_index'], 'window_start': dt['window_start'],
+                    'window': dt['window'],
+                    'ms': ms, 'me': me,
+                    'first_page': pieces[0]['page'] if pieces else None,
+                    'pieces': pieces, **at,
+                })
 
-    hit_groups = {i: [] for i in range(len(entries))}
+    render_entries = entries + super_entries
+    hit_groups = {i: [] for i in range(len(render_entries))}
     for h in all_hits:
         hit_groups[h['idx']].append(h)
 
     base = os.path.splitext(out_html)[0]
     meta = {'files': len(issues), 'issues': [i['file'] for i in issues]}
     with open(out_html, 'w', encoding='utf-8') as f:
-        f.write(render_html(entries, hit_groups, meta))
+        f.write(render_html(render_entries, hit_groups, meta))
 
     with open(base + '.json', 'w', encoding='utf-8') as f:
         json.dump([{'phrase': h['pattern'], 'weight': h['weight'], 'issue': h['issue_file'],
@@ -691,7 +789,7 @@ def render_html(entries, hit_groups, meta):
     """
     total = sum(len(v) for v in hit_groups.values())
     b = [f'<header><h1>ФантХабар — поиск по фразам</h1>'
-         f'<p>Файлов: {meta["files"]} · фраз: {len(entries)} · совпадений: {total}</p>'
+         f'<p>Файлов: {meta["files"]} · паттернов: {len(entries)} · совпадений: {total}</p>'
          f'<p>Источники: {esc(", ".join(meta["issues"]))}</p></header>']
     b.append('<div class="wrap"><div class="toc"><b>Содержание:</b>')
     for i, e in enumerate(entries):
@@ -723,6 +821,8 @@ def render_html(entries, hit_groups, meta):
                          f'окно {esc(h["window"])} · <span class="weight">вес <b>{h["weight"]}</b></span>')
             if h['section']:
                 meta_line += f' · раздел «{esc(h["section"])}»'
+            if h.get('pattern') and h['pattern'] != e['pattern']:
+                meta_line += f' · <span class="entry2">«{esc(h["pattern"])}»</span>'
             if h['entry']:
                 meta_line += f' · <span class="entry2">запись «{esc(h["entry"])}»</span>'
             if h['author']:
