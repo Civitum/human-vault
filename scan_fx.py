@@ -9,7 +9,7 @@ scan_fx.py — одноразовый инструмент поиска фраз
 """
 
 import pymupdf  # PyMuPDF
-import re, sys, os, json, html as htmlmod
+import re, sys, os, json, csv, html as htmlmod
 
 # ------------------------------------------------------------- настройки
 CONTEXT_BEFORE = 350     # знаков до фразы в цитате
@@ -24,6 +24,13 @@ AUTH_GAP_LEFT = 40          # отступ слева от колонки (вы�
 AUTH_GAP_RIGHT = 35         # близость к правому краю колонки
 AUTH_MAX_LEN = 60
 ENTR_MAX_LEN = 60
+
+# вес фразы и агрегация анализа
+WEIGHT_SCALE = 100           # веса приходят в диапазоне 0..99; нормируем делением на 100
+DEFAULT_WEIGHT = 15          # вес по умолчанию: «подозрительно», но не определяюще
+REPEAT_CAP = 3               # насыщение повторов одной фразы в ячейке (min(count, cap))
+WINDOW_MONTHS = 6            # окно агрегации: полгода по умолчанию
+FIRST_YEAR = 2024            # выпуск №1 = январь 2024, далее ежемесячно
 
 # ------------------------------------------------------------- текстовые утилиты
 def normalize_line(t):
@@ -298,6 +305,109 @@ def norm_phrase(p):
     return norm(' '.join(p.split()))
 
 
+def parse_phrase(line):
+    """Разбор строки списка: [w:NN ]re:шаблон  ->  (вес 0..99, шаблон, это_регулярка).
+
+    Примеры:  «w:95 re:и\\s+вот...»  /  «w:90re:ключевой...»  /  «re:самое интересное впереди».
+    Без веса используется DEFAULT_WEIGHT.
+    """
+    weight = DEFAULT_WEIGHT
+    m = re.match(r'^w:(\d{1,2})\s*', line, re.I)
+    if m:
+        weight = max(0, min(99, int(m.group(1))))
+        line = line[m.end():].lstrip()
+    is_regex = line[:3].lower() == 're:'
+    if is_regex:
+        line = line[3:]
+    return weight, line, is_regex
+
+
+def combined_score(items):
+    """Комбинированный вес ячейки по списку (вес 0..99, число_повторов).
+
+    Вклад каждой фразы: c_i = 1 - (1 - w_i)^k,  w_i = вес / 100,
+    k = min(повторы, REPEAT_CAP) — повторение насыщается.
+    Итог по всем фразам (noisy-OR): S = 1 - ∏(1 - c_i). Диапазон 0..1.
+    """
+    prod = 1.0
+    for w, cnt in items:
+        p = min(max(w, 0), 99) / float(WEIGHT_SCALE)
+        if p <= 0 or cnt <= 0:
+            continue
+        contrib = 1 - (1 - p) ** min(cnt, REPEAT_CAP)
+        prod *= (1 - contrib)
+    return max(0.0, min(1.0, 1 - prod))
+
+
+def issue_date(inv):
+    """Дата выпуска: №1 = январь FIRST_YEAR, далее ежемесячно (12 номеров в год)."""
+    num = 0
+    m = re.search(r'(\d{1,3})', os.path.splitext(inv['file'])[0])
+    if m:
+        num = int(m.group(1))
+    mb = re.search(r'(\d{4})\s+(\d{1,3})', inv.get('banner', '') or '')
+    if mb:
+        num = int(mb.group(2))
+    if num >= 1:
+        year = FIRST_YEAR + (num - 1) // 12
+        month = (num - 1) % 12 + 1
+    else:
+        year, month = FIRST_YEAR, 1
+    win = (month - 1) // WINDOW_MONTHS + 1
+    tag = 'H' if WINDOW_MONTHS == 6 else 'W'
+    return {'num': num, 'year': year, 'month': month,
+            'window_index': win, 'window_start': (win - 1) * WINDOW_MONTHS + 1,
+            'window': f'{year}-{tag}{win}'}
+
+
+def build_summary(hits):
+    """Сводка по автору × временному окну: комбинированный вес + детали по фразам."""
+    groups = {}
+    for h in hits:
+        author = (h['author'] or '').strip() or '(без автора)'
+        groups.setdefault((author, h['window']), []).append(h)
+
+    cells = []
+    for (author, window) in sorted(groups.keys()):
+        hs = groups[(author, window)]
+        phrases = {}
+        for h in hs:
+            d = phrases.setdefault(h['source'], {'pattern': h['pattern'], 'weight': h['weight'],
+                                                 'count': 0, 'pages': [], 'issues': set()})
+            d['count'] += 1
+            if h['first_page']:
+                d['pages'].append(h['first_page'])
+            d['issues'].add(h['issue_file'])
+        score = combined_score([(d['weight'], d['count']) for d in phrases.values()])
+        detail = [{'pattern': d['pattern'], 'weight': d['weight'], 'count': d['count'],
+                   'pages': sorted(d['pages']), 'issues': sorted(d['issues'])}
+                  for d in phrases.values()]
+        detail.sort(key=lambda x: (-x['weight'], -x['count']))
+        cells.append({
+            'author': author, 'window': window, 'year': hs[0]['year'],
+            'window_index': hs[0]['window_index'], 'window_start': hs[0]['window_start'],
+            'score': round(score, 4), 'score_pct': round(score * 100, 1),
+            'matches': sum(d['count'] for d in phrases.values()),
+            'distinct_phrases': len(phrases),
+            'phrases': detail,
+        })
+    cells.sort(key=lambda c: (-c['score'], c['author']))
+    return {
+        'meta': {
+            'formula': 'noisy-OR по фразам: c_i=1-(1-w_i)^min(count,cap); S=1-∏(1-c_i)',
+            'weight_scale': '0..99, нормируется делением на 100',
+            'default_weight': DEFAULT_WEIGHT,
+            'repeat_cap': REPEAT_CAP,
+            'window_months': WINDOW_MONTHS,
+            'windows': sorted({h['window'] for h in hits}),
+            'authors': sorted({(h['author'] or '').strip() or '(без автора)' for h in hits}),
+            'issues': sorted({h['issue_file'] for h in hits}),
+            'total_matches': len(hits), 'total_cells': len(cells),
+        },
+        'cells': cells,
+    }
+
+
 # ------------------------------------------------------------- основной цикл
 def main():
     pdf_dir = sys.argv[1] if len(sys.argv) > 1 else 'phantabar'
@@ -307,23 +417,18 @@ def main():
     if not os.path.exists(pdf_dir):
         sys.exit(f'Папка с PDF не найдена: {pdf_dir}')
 
-    phrases = []
+    entries = []
     with open(phrases_file, encoding='utf-8') as f:
         for line in f:
             line = line.strip()
             if not line or line.startswith('#'):
                 continue
-            phrases.append(line)
-    if not phrases:
-        sys.exit('Список фраз пуст — заполните phrases.txt (по одной фразе на строку).\n'
-                 'Строки «re: …» воспринимаются как регулярное выражение.')
-
-    patterns = []
-    for p in phrases:
-        if p.lower().startswith('re:'):
-            patterns.append(re.compile(p[3:]))
-        else:
-            patterns.append(re.compile(re.escape(norm_phrase(p))))
+            weight, pat, is_regex = parse_phrase(line)
+            rx = re.compile(pat) if is_regex else re.compile(re.escape(norm_phrase(pat)))
+            entries.append({'source': line, 'weight': weight, 'pattern': pat,
+                            'is_regex': is_regex, 're': rx})
+    if not entries:
+        sys.exit('Список фраз пуст. Формат строки: [w:NN ]re:РЕГУЛЯРКА, вес 0..99 опционален.')
 
     files = [f for f in os.listdir(pdf_dir) if f.lower().endswith('.pdf')]
     files.sort(key=lambda f: int(re.match(r'(\d+)', f).group(1)) if re.match(r'(\d+)', f) else 0)
@@ -342,38 +447,60 @@ def main():
               f'авторов={sum(1 for e in inv["events"] if e.type == "AUTH")} '
               f'подзаголовков={sum(1 for e in inv["events"] if e.type == "ENTR")}')
 
-    hits = {p: [] for p in phrases}
+    all_hits = []
     for inv in issues:
-        for pi, pat in enumerate(patterns):
-            for ms, me in find_hits(inv, pat):
+        dt = issue_date(inv)
+        for ei, e in enumerate(entries):
+            for ms, me in find_hits(inv, e['re']):
                 at = attribute(inv, ms)
                 pieces = quote_pieces(inv, ms, me)
-                hits[phrases[pi]].append({
+                all_hits.append({
+                    'idx': ei, 'source': e['source'], 'pattern': e['pattern'],
+                    'weight': e['weight'],
                     'issue_file': inv['file'],
                     'issue_label': issue_label(inv['banner'], inv['file']),
+                    'year': dt['year'], 'month': dt['month'],
+                    'window_index': dt['window_index'], 'window_start': dt['window_start'],
+                    'window': dt['window'],
                     'ms': ms, 'me': me,
                     'first_page': pieces[0]['page'] if pieces else None,
                     'pieces': pieces, **at,
                 })
 
+    hit_groups = {i: [] for i in range(len(entries))}
+    for h in all_hits:
+        hit_groups[h['idx']].append(h)
+
+    base = os.path.splitext(out_html)[0]
     meta = {'files': len(issues), 'issues': [i['file'] for i in issues]}
     with open(out_html, 'w', encoding='utf-8') as f:
-        f.write(render_html(phrases, hits, meta))
+        f.write(render_html(entries, hit_groups, meta))
 
-    json_out = os.path.splitext(out_html)[0] + '.json'
-    simple = []
-    for p in phrases:
-        for h in hits[p]:
-            simple.append({'phrase': p, 'issue': h['issue_file'], 'page': h['first_page'],
-                           'section': h['section'], 'entry': h['entry'], 'author': h['author'],
-                           'quote': '\n'.join(pc['text'] for pc in h['pieces'])})
-    with open(json_out, 'w', encoding='utf-8') as f:
-        json.dump(simple, f, ensure_ascii=False, indent=1)
+    with open(base + '.json', 'w', encoding='utf-8') as f:
+        json.dump([{'phrase': h['pattern'], 'weight': h['weight'], 'issue': h['issue_file'],
+                    'window': h['window'], 'page': h['first_page'], 'section': h['section'],
+                    'entry': h['entry'], 'author': h['author'],
+                    'quote': '\n'.join(pc['text'] for pc in h['pieces'])}
+                   for h in all_hits], f, ensure_ascii=False, indent=1)
 
-    print(f'\nГотово: {out_html} (+{json_out}). Совпадений: {sum(len(v) for v in hits.values())}')
+    summary = build_summary(all_hits)
+    with open(base + '.summary.json', 'w', encoding='utf-8') as f:
+        json.dump(summary, f, ensure_ascii=False, indent=1)
+    with open(base + '.summary.csv', 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['author', 'window', 'year', 'window_index', 'score', 'score_pct',
+                    'matches', 'distinct_phrases', 'top_phrase'])
+        for c in summary['cells']:
+            w.writerow([c['author'], c['window'], c['year'], c['window_index'],
+                        c['score'], c['score_pct'], c['matches'], c['distinct_phrases'],
+                        c['phrases'][0]['pattern'] if c['phrases'] else ''])
+
+    print(f'\nГотово: {out_html} (+{base}.json)')
+    print(f'Сводка: {base}.summary.json, {base}.summary.csv')
+    print(f'Ячеек (автор×окно): {len(summary["cells"])}, совпадений: {len(all_hits)}')
 
 # ------------------------------------------------------------- HTML-отчёт
-def render_html(phrases, hits, meta):
+def render_html(entries, hit_groups, meta):
     css = """
     body{font:15px/1.5 system-ui,'Segoe UI',Arial,sans-serif;margin:0;background:#f5f3ee;color:#222}
     header{padding:26px 34px;background:#24343d;color:#eaf1f4}
@@ -384,12 +511,12 @@ def render_html(phrases, hits, meta):
     .toc b{display:block;margin-bottom:4px}
     .toc a{display:inline-block;margin:2px 12px 2px 0;color:#245}
     section{margin-bottom:34px}
-    h2{background:#dfe7df;padding:8px 14px;border-radius:6px;font-size:19px;border-left:5px solid #40566b}
+    h2{background:#dfe7df;padding:8px 14px;border-radius:6px;font-size:16px;border-left:5px solid #40566b;word-break:break-all}
     .cnt{font-weight:normal;color:#567;font-size:14px}
     .card{background:#fff;border:1px solid #ddd8cb;border-radius:8px;padding:12px 16px;margin:10px 0}
     .meta{color:#555;font-size:13px;margin-bottom:8px}
     .issue{font-weight:700;color:#234}
-    .sec{color:#1a6;}
+    .weight{color:#7a4;} .weight b{color:#97c}
     .entry2{color:#674}
     .author{color:#a64a14;font-weight:600}
     .quote{background:#faf7ef;border-left:3px solid #cbba9a;padding:10px 12px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.4}
@@ -398,23 +525,25 @@ def render_html(phrases, hits, meta):
     .empty{color:#988;font-style:italic}
     footer{margin:26px 34px;color:#8a8578;font-size:12px}
     """
-    total = sum(len(v) for v in hits.values())
+    total = sum(len(v) for v in hit_groups.values())
     b = [f'<header><h1>ФантХабар — поиск по фразам</h1>'
-         f'<p>Файлов: {meta["files"]} · фраз: {len(phrases)} · совпадений: {total}</p>'
+         f'<p>Файлов: {meta["files"]} · фраз: {len(entries)} · совпадений: {total}</p>'
          f'<p>Источники: {esc(", ".join(meta["issues"]))}</p></header>']
     b.append('<div class="wrap"><div class="toc"><b>Содержание:</b>')
-    for i, p in enumerate(phrases):
-        b.append(f'<a href="#ph{i}">{esc(p)} ({len(hits[p])})</a>')
+    for i, e in enumerate(entries):
+        b.append(f'<a href="#ph{i}">{esc(e["pattern"])} (w:{e["weight"]}, {len(hit_groups[i])})</a>')
     b.append('</div>')
 
-    for i, p in enumerate(phrases):
-        b.append(f'<section id="ph{i}"><h2>{esc(p)} <span class="cnt">— {len(hits[p])} совпад.</span></h2>')
-        if not hits[p]:
+    for i, e in enumerate(entries):
+        hs = hit_groups[i]
+        b.append(f'<section id="ph{i}"><h2>{esc(e["pattern"])} '
+                 f'<span class="cnt">— вес {e["weight"]} · {len(hs)} совпад.</span></h2>')
+        if not hs:
             b.append('<p class="empty">не найдено ни одного совпадения</p></section>')
             continue
-        for h in hits[p]:
+        for h in hs:
             cards = []
-            for j, pc in enumerate(h['pieces']):
+            for pc in h['pieces']:
                 core = pc['text']
                 g0, g1 = pc['g0'], pc['g1']
                 lo = max(0, max(h['ms'], g0) - g0)
@@ -426,7 +555,8 @@ def render_html(phrases, hits, meta):
                 lab = f'<span class="pg">стр. {pc["page"]}, {"лев." if pc["col"]=="L" else "прав."} кол.</span> '
                 cards.append(lab + out)
             meta_line = (f'<span class="issue">{esc(h["issue_file"])}</span> · '
-                         f'<i>{esc(h["issue_label"])}</i> · стр. {h["first_page"]}')
+                         f'<i>{esc(h["issue_label"])}</i> · стр. {h["first_page"]} · '
+                         f'окно {esc(h["window"])} · <span class="weight">вес <b>{h["weight"]}</b></span>')
             if h['section']:
                 meta_line += f' · раздел «{esc(h["section"])}»'
             if h['entry']:
@@ -439,7 +569,8 @@ def render_html(phrases, hits, meta):
 
     b.append('</div>')
     b.append('<footer>Отчёт сформирован scan_fx.py. Авторы и разделы определены эвристически '
-             '(жирная строка в конце записи, прижатая к правому краю колонки); возможны пропуски.</footer>')
+             '(жирная строка в конце записи, прижатая к правому краю колонки); возможны пропуски. '
+             'Сводка по автору×полугодию — в .summary.json и .summary.csv.</footer>')
     return ('<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">'
             '<title>ФантХабар — поиск фраз</title><style>' + css + '</style></head>'
             '<body>' + ''.join(b) + '</body></html>')

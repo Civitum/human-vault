@@ -1,0 +1,271 @@
+{
+ "meta": {
+  "formula": "noisy-OR по фразам: c_i=1-(1-w_i)^min(count,cap); S=1-∏(1-c_i)",
+  "weight_scale": "0..99, нормируется делением на 100",
+  "default_weight": 15,
+  "repeat_cap": 3,
+  "window_months": 6,
+  "windows": [
+   "2026-H2"
+  ],
+  "authors": [
+   "(без автора)",
+   "Алексей Севериан",
+   "Василий Владимирский",
+   "Денис Лукьянов",
+   "Мир фантастики",
+   "Наталия Осояну",
+   "Павел Сидоров",
+   "Юлия Евдокимовская"
+  ],
+  "issues": [
+   "fx035.pdf"
+  ],
+  "total_matches": 18,
+  "total_cells": 8
+ },
+ "cells": [
+  {
+   "author": "Василий Владимирский",
+   "window": "2026-H2",
+   "year": 2026,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 1.0,
+   "score_pct": 100.0,
+   "matches": 4,
+   "distinct_phrases": 3,
+   "phrases": [
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+а\\s+",
+     "weight": 99,
+     "count": 1,
+     "pages": [
+      129
+     ],
+     "issues": [
+      "fx035.pdf"
+     ]
+    },
+    {
+     "pattern": "и\\s+вот\\s+тут\\s+начинается\\s+самое\\s+интересное",
+     "weight": 95,
+     "count": 1,
+     "pages": [
+      86
+     ],
+     "issues": [
+      "fx035.pdf"
+     ]
+    },
+    {
+     "pattern": "не\\s+столько\\s+[^.!?\\n]{1,100},?\\s+сколько\\s+",
+     "weight": 70,
+     "count": 2,
+     "pages": [
+      86,
+      118
+     ],
+     "issues": [
+      "fx035.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "Денис Лукьянов",
+   "window": "2026-H2",
+   "year": 2026,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 0.997,
+   "score_pct": 99.7,
+   "matches": 2,
+   "distinct_phrases": 2,
+   "phrases": [
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+а\\s+",
+     "weight": 99,
+     "count": 1,
+     "pages": [
+      46
+     ],
+     "issues": [
+      "fx035.pdf"
+     ]
+    },
+    {
+     "pattern": "не\\s+столько\\s+[^.!?\\n]{1,100},?\\s+сколько\\s+",
+     "weight": 70,
+     "count": 1,
+     "pages": [
+      109
+     ],
+     "issues": [
+      "fx035.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "(без автора)",
+   "window": "2026-H2",
+   "year": 2026,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 0.9939,
+   "score_pct": 99.4,
+   "matches": 7,
+   "distinct_phrases": 2,
+   "phrases": [
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+а\\s+",
+     "weight": 99,
+     "count": 1,
+     "pages": [
+      100
+     ],
+     "issues": [
+      "fx035.pdf"
+     ]
+    },
+    {
+     "pattern": "не\\s+просто\\s+[^.!?\\n]{1,100},?\\s+а\\s+",
+     "weight": 15,
+     "count": 6,
+     "pages": [
+      22,
+      39,
+      91,
+      91,
+      130,
+      132
+     ],
+     "issues": [
+      "fx035.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "Павел Сидоров",
+   "window": "2026-H2",
+   "year": 2026,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 0.9,
+   "score_pct": 90.0,
+   "matches": 1,
+   "distinct_phrases": 1,
+   "phrases": [
+    {
+     "pattern": "что\\s+особенно\\s+интересно",
+     "weight": 90,
+     "count": 1,
+     "pages": [
+      81
+     ],
+     "issues": [
+      "fx035.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "Алексей Севериан",
+   "window": "2026-H2",
+   "year": 2026,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 0.7,
+   "score_pct": 70.0,
+   "matches": 1,
+   "distinct_phrases": 1,
+   "phrases": [
+    {
+     "pattern": "не\\s+столько\\s+[^.!?\\n]{1,100},?\\s+сколько\\s+",
+     "weight": 70,
+     "count": 1,
+     "pages": [
+      129
+     ],
+     "issues": [
+      "fx035.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "Наталия Осояну",
+   "window": "2026-H2",
+   "year": 2026,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 0.7,
+   "score_pct": 70.0,
+   "matches": 1,
+   "distinct_phrases": 1,
+   "phrases": [
+    {
+     "pattern": "не\\s+столько\\s+[^.!?\\n]{1,100},?\\s+сколько\\s+",
+     "weight": 70,
+     "count": 1,
+     "pages": [
+      32
+     ],
+     "issues": [
+      "fx035.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "Юлия Евдокимовская",
+   "window": "2026-H2",
+   "year": 2026,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 0.7,
+   "score_pct": 70.0,
+   "matches": 1,
+   "distinct_phrases": 1,
+   "phrases": [
+    {
+     "pattern": "не\\s+столько\\s+[^.!?\\n]{1,100},?\\s+сколько\\s+",
+     "weight": 70,
+     "count": 1,
+     "pages": [
+      67
+     ],
+     "issues": [
+      "fx035.pdf"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "Мир фантастики",
+   "window": "2026-H2",
+   "year": 2026,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 0.15,
+   "score_pct": 15.0,
+   "matches": 1,
+   "distinct_phrases": 1,
+   "phrases": [
+    {
+     "pattern": "не\\s+просто\\s+[^.!?\\n]{1,100},?\\s+но\\s+и\\s+",
+     "weight": 15,
+     "count": 1,
+     "pages": [
+      69
+     ],
+     "issues": [
+      "fx035.pdf"
+     ]
+    }
+   ]
+  }
+ ]
+}
