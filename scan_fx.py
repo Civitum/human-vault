@@ -741,6 +741,9 @@ def main():
                     'quote': '\n'.join(pc['text'] for pc in h['pieces'])}
                    for h in all_hits], f, ensure_ascii=False, indent=1)
 
+    with open(base + '_authors.html', 'w', encoding='utf-8') as f:
+        f.write(render_authors(all_hits, issues))
+
     summary = build_summary(all_hits, issues)
     with open(base + '.summary.json', 'w', encoding='utf-8') as f:
         json.dump(summary, f, ensure_ascii=False, indent=1)
@@ -758,12 +761,12 @@ def main():
                         c['phrases'][0]['pattern'] if c['phrases'] else ''])
 
     print(f'\nГотово: {out_html} (+{base}.json)')
+    print(f'По авторам: {base}_authors.html')
     print(f'Сводка: {base}.summary.json, {base}.summary.csv')
     print(f'Ячеек (автор×окно): {len(summary["cells"])}, совпадений: {len(all_hits)}')
 
 # ------------------------------------------------------------- HTML-отчёт
-def render_html(entries, hit_groups, meta):
-    css = """
+CSS = """
     body{font:15px/1.5 system-ui,'Segoe UI',Arial,sans-serif;margin:0;background:#f5f3ee;color:#222}
     header{padding:26px 34px;background:#24343d;color:#eaf1f4}
     header h1{margin:0 0 6px;font-size:26px}
@@ -785,8 +788,12 @@ def render_html(entries, hit_groups, meta):
     .quote mark{background:#ffe066;padding:0 1px;font-weight:600}
     .pg{color:#8a8578;font-size:11px;font-family:system-ui,Segoe UI,Arial,sans-serif}
     .empty{color:#988;font-style:italic}
+    .patt{font-weight:700;color:#40566b;margin:0 0 6px}
     footer{margin:26px 34px;color:#8a8578;font-size:12px}
     """
+
+
+def render_html(entries, hit_groups, meta):
     total = sum(len(v) for v in hit_groups.values())
     b = [f'<header><h1>ФантХабар — поиск по фразам</h1>'
          f'<p>Файлов: {meta["files"]} · паттернов: {len(entries)} · совпадений: {total}</p>'
@@ -836,7 +843,107 @@ def render_html(entries, hit_groups, meta):
              '(жирная строка в конце записи, прижатая к правому краю колонки); возможны пропуски. '
              'Сводка по автору×полугодию — в .summary.json и .summary.csv.</footer>')
     return ('<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">'
-            '<title>ФантХабар — поиск фраз</title><style>' + css + '</style></head>'
+            '<title>ФантХабар — поиск фраз</title><style>' + CSS + '</style></head>'
+            '<body>' + ''.join(b) + '</body></html>')
+
+
+def _dedup_full(hits):
+    """Как dedup_hits, но сохраняет исходные словари совпадений (для отчёта по авторам)."""
+    hs = sorted(hits, key=lambda h: (h['ms'], h['me']))
+    out = []
+    for h in hs:
+        if out and h['ms'] < out[-1][1]:
+            if h['weight'] > out[-1][0]['weight']:
+                out[-1][0] = h
+            if h['me'] > out[-1][1]:
+                out[-1][1] = h['me']
+        else:
+            out.append([h, h['me']])
+    return [r for r, _ in out]
+
+
+def render_authors(hits, issues):
+    """Отчёт по авторам: у каждого автора — фразы и цитаты, по убыванию веса.
+
+    Без разбивки на временные окна. Автор берётся как автор записи (как в скоринге),
+    перекрывающиеся синонимичные совпадения дедуплицируются.
+    """
+    finfo = {inv['file']: inv for inv in issues}
+    hits_by_file = {}
+    for h in hits:
+        hits_by_file.setdefault(h['issue_file'], []).append(h)
+    for fn in hits_by_file:
+        hits_by_file[fn].sort(key=lambda h: h['ms'])
+
+    by_author = {}
+    for fn, inv in finfo.items():
+        hs = hits_by_file.get(fn, [])
+        starts = [h['ms'] for h in hs]
+        for e in inv['entries']:
+            author = (e['author'] or '').strip() or '(без автора)'
+            i = bisect.bisect_left(starts, e['start'])
+            j = bisect.bisect_left(starts, e['end'])
+            for h in _dedup_full(hs[i:j]):
+                by_author.setdefault(author, []).append(h)
+
+    if not by_author:
+        return ('<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">'
+                '<title>ФантХабар — отчёт по авторам</title><style>' + CSS + '</style></head>'
+                '<body><p class="empty">Совпадений нет.</p></body></html>')
+
+    strength = {}
+    for author, recs in by_author.items():
+        strength[author] = sum(SUPER_LOGIT if h.get('super') else logit_w(h['weight'])
+                               for h in recs)
+    order = sorted(by_author.keys(), key=lambda a: (-strength[a], a))
+
+    total = sum(len(v) for v in by_author.values())
+    b = [f'<header><h1>ФантХабар — отчёт по авторам</h1>'
+         f'<p>Авторов: {len(order)} · фраз (после дедупликации): {total}</p>'
+         f'<p>Источники: {esc(", ".join(sorted(finfo)))}</p></header>']
+    b.append('<div class="wrap"><div class="toc"><b>Авторы (по убыванию силы сигнала):</b>')
+    for k, a in enumerate(order):
+        b.append(f'<a href="#au{k}">{esc(a)} ({len(by_author[a])})</a>')
+    b.append('</div>')
+
+    for k, author in enumerate(order):
+        recs = sorted(by_author[author],
+                      key=lambda h: (-h['weight'], h['issue_file'], h.get('first_page') or 0))
+        b.append(f'<section id="au{k}"><h2>{esc(author)} '
+                 f'<span class="cnt">— сила {strength[author]:.2f} · фраз {len(recs)} · '
+                 f'уник. {len({h["pattern"] for h in recs})}</span></h2>')
+        for h in recs:
+            cards = []
+            for pc in h['pieces']:
+                core = pc['text']
+                g0, g1 = pc['g0'], pc['g1']
+                lo = max(0, max(h['ms'], g0) - g0)
+                hi = max(0, min(h['me'], g1) - g0)
+                if hi > lo:
+                    out = esc(core[:lo]) + '<mark>' + esc(core[lo:hi]) + '</mark>' + esc(core[hi:])
+                else:
+                    out = esc(core)
+                lab = f'<span class="pg">стр. {pc["page"]}, {"лев." if pc["col"]=="L" else "прав."} кол.</span> '
+                cards.append(lab + out)
+            title = ('⭐ ' if h.get('super') else '') + esc(h['pattern'])
+            meta_line = (f'<span class="weight">вес <b>{h["weight"]}</b></span> · '
+                         f'<span class="issue">{esc(h["issue_file"])}</span> · '
+                         f'<i>{esc(h["issue_label"])}</i> · стр. {h["first_page"]}')
+            if h['section']:
+                meta_line += f' · раздел «{esc(h["section"])}»'
+            if h['entry']:
+                meta_line += f' · <span class="entry2">запись «{esc(h["entry"])}»</span>'
+            b.append(f'<article class="card"><div class="patt">{title}</div>'
+                     f'<div class="meta">{meta_line}</div>'
+                     f'<div class="quote">{" ".join(cards)}</div></article>')
+        b.append('</section>')
+
+    b.append('</div>')
+    b.append('<footer>Отчёт по авторам сформирован scan_fx.py: фразы внутри автора '
+             'отсортированы по убыванию веса, без разбивки на временные окна. '
+             'Перекрывающиеся синонимичные совпадения дедуплицированы (как в скоринге).</footer>')
+    return ('<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">'
+            '<title>ФантХабар — отчёт по авторам</title><style>' + CSS + '</style></head>'
             '<body>' + ''.join(b) + '</body></html>')
 
 
