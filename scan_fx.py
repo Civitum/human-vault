@@ -9,7 +9,7 @@ scan_fx.py — одноразовый инструмент поиска фраз
 """
 
 import pymupdf  # PyMuPDF
-import re, sys, os, json, csv, html as htmlmod
+import re, sys, os, json, csv, math, bisect, html as htmlmod
 
 # ------------------------------------------------------------- настройки
 CONTEXT_BEFORE = 350     # знаков до фразы в цитате
@@ -31,6 +31,12 @@ DEFAULT_WEIGHT = 15          # вес по умолчанию: «подозри�
 REPEAT_CAP = 3               # насыщение повторов одной фразы в ячейке (min(count, cap))
 WINDOW_MONTHS = 6            # окно агрегации: полгода по умолчанию
 FIRST_YEAR = 2024            # выпуск №1 = январь 2024, далее ежемесячно
+
+# структурная оценка текста (записи)
+DECISIVE_WEIGHT = 90         # вес фразы, при котором она считается «определяющей»
+DIVERSE_MIN = 2              # сколько РАЗНЫХ фраз в тексте = «разнотипные»
+TEXT_SMALL = 900             # объём текста (симв.), ниже которого он «маленький»
+TEXT_LARGE = 4000            # объём текста, выше которого он «большой»
 
 # ------------------------------------------------------------- текстовые утилиты
 def normalize_line(t):
@@ -226,6 +232,20 @@ def analyze_pdf(path):
         e.pos = prefix[e.seg] + e.pos    # позиции событий в координатах потока
 
     search = '\n'.join(sg.text for sg in segments)
+
+    # записи (тексты) между границами раздела/подзаголовка/автора:
+    # каждая запись закрывается своим AUTH (если есть), поэтому автор = следующая граница-AUTH
+    bounds = [e for e in merged if e.type in ('HEAD', 'ENTR', 'AUTH')]
+    bounds.sort(key=lambda e: e.pos)
+    entries = []
+    for i, b in enumerate(bounds):
+        start = b.pos
+        end = bounds[i + 1].pos if i + 1 < len(bounds) else len(search)
+        author = bounds[i + 1].text if (i + 1 < len(bounds) and bounds[i + 1].type == 'AUTH') else ''
+        entries.append({'start': start, 'end': end, 'len': end - start,
+                        'author': author,
+                        'header': b.text if b.type in ('HEAD', 'ENTR') else ''})
+
     return {
         'file': os.path.basename(path),
         'banner': banner,
@@ -234,6 +254,7 @@ def analyze_pdf(path):
         'search': search,
         'search_norm': norm(search),
         'events': merged,
+        'entries': entries,
         'pages': len(doc),
     }
 
@@ -360,47 +381,145 @@ def issue_date(inv):
             'window': f'{year}-{tag}{win}'}
 
 
-def build_summary(hits):
-    """Сводка по автору × временному окну: комбинированный вес + детали по фразам."""
-    groups = {}
+def structure_factor(length, distinct, occ, decisive):
+    """Множитель структуры текста (объём × рисунок шаблонов), 0..1.
+
+    Исчерпывающая классификация сигнатуры фраз в тексте; порядок ветвей:
+    «разнотипные» -> «определяющая» -> «однотипные» -> «одиночный».
+    Каждый текст хотя бы с одним совпадением попадает ровно в одну ветвь.
+
+    Уровни (маленький текст / большой текст), между ними — плавная
+    логистическая интерполяция по объёму:
+      разнотипные  (>= 2 разных фраз)           0.90 / 0.95
+      определяющая (одна фраза весом >= порога)  0.95 / 0.70
+      однотипные   (одна фраза, >= 2 повторов)   0.75 / 0.70
+      одиночный    (одна фраза, 1 повтор)        0.55 / 0.50
+    """
+    if distinct >= DIVERSE_MIN:
+        v_small, v_large = 0.90, 0.95
+    elif decisive:
+        v_small, v_large = 0.95, 0.70
+    elif occ >= 2:
+        v_small, v_large = 0.75, 0.70
+    else:
+        v_small, v_large = 0.55, 0.50
+
+    small = 1.0 / (1.0 + math.exp((length - TEXT_SMALL) / 250.0))
+    large = 1.0 / (1.0 + math.exp((TEXT_LARGE - length) / 500.0))
+    mid = max(0.0, 1.0 - small - large)
+    denom = small + mid + large or 1.0
+    small, mid, large = small / denom, mid / denom, large / denom
+    v_mid = (v_small + v_large) / 2.0
+    return small * v_small + mid * v_mid + large * v_large
+
+
+def build_summary(hits, issues):
+    """Сводка по автору × временному окну.
+
+    Комбинированный вес = веса фраз × «структура» текста:
+      1. совпадение относится к своей записи (тексту) с объёмом в символах;
+      2. weight-сигнал текста = noisy-OR по фразам (повторы насыщаются);
+      3. structure_factor(объём, разные_фразы, повторы, определяющая) — множитель структуры;
+      4. вклад текста = weight-сигнал × structure_factor;
+      5. вклад ячейки (автор×окно) = noisy-OR по вкладам всех текстов автора.
+    """
+    finfo = {inv['file']: (inv, issue_date(inv)) for inv in issues}
+    hits_by_file = {}
     for h in hits:
-        author = (h['author'] or '').strip() or '(без автора)'
-        groups.setdefault((author, h['window']), []).append(h)
+        hits_by_file.setdefault(h['issue_file'], []).append(h)
+    for fn in hits_by_file:
+        hits_by_file[fn].sort(key=lambda h: h['ms'])
+    groups = {}
+    for fn, (inv, dt) in finfo.items():
+        hs = hits_by_file.get(fn, [])
+        starts = [h['ms'] for h in hs]
+        for e in inv['entries']:
+            author = (e['author'] or '').strip() or '(без автора)'
+            g = groups.setdefault((author, dt['window']), {
+                'year': dt['year'], 'window_index': dt['window_index'],
+                'window_start': dt['window_start'], 'texts': []})
+            i = bisect.bisect_left(starts, e['start'])
+            j = bisect.bisect_left(starts, e['end'])
+            g['texts'].append({'len': e['len'], 'issue': fn, 'hits': hs[i:j]})
 
     cells = []
     for (author, window) in sorted(groups.keys()):
-        hs = groups[(author, window)]
-        phrases = {}
-        for h in hs:
-            d = phrases.setdefault(h['source'], {'pattern': h['pattern'], 'weight': h['weight'],
-                                                 'count': 0, 'pages': [], 'issues': set()})
-            d['count'] += 1
-            if h['first_page']:
-                d['pages'].append(h['first_page'])
-            d['issues'].add(h['issue_file'])
-        score = combined_score([(d['weight'], d['count']) for d in phrases.values()])
+        g = groups[(author, window)]
+        contributions = []
+        for t in g['texts']:
+            if not t['hits']:
+                continue
+            ph = {}
+            for h in t['hits']:
+                d = ph.setdefault(h['source'], {'pattern': h['pattern'], 'weight': h['weight'],
+                                                'count': 0})
+                d['count'] += 1
+            wsig = combined_score([(d['weight'], d['count']) for d in ph.values()])
+            distinct = len(ph)
+            occ = sum(d['count'] for d in ph.values())
+            decisive = any(d['weight'] >= DECISIVE_WEIGHT for d in ph.values())
+            sf = structure_factor(t['len'], distinct, occ, decisive)
+            t.update({'phrase_score': wsig, 'structure': sf, 'contribution': wsig * sf,
+                      'distinct': distinct, 'matches': occ})
+            contributions.append(t['contribution'])
+        prod = 1.0
+        for c in contributions:
+            prod *= (1 - c)
+        score = 1 - prod
+
+        ph_all = {}
+        for t in g['texts']:
+            for h in t['hits']:
+                d = ph_all.setdefault(h['source'], {'pattern': h['pattern'], 'weight': h['weight'],
+                                                    'count': 0, 'pages': [], 'issues': set()})
+                d['count'] += 1
+                if h['first_page']:
+                    d['pages'].append(h['first_page'])
+                d['issues'].add(h['issue_file'])
         detail = [{'pattern': d['pattern'], 'weight': d['weight'], 'count': d['count'],
                    'pages': sorted(d['pages']), 'issues': sorted(d['issues'])}
-                  for d in phrases.values()]
+                  for d in ph_all.values()]
         detail.sort(key=lambda x: (-x['weight'], -x['count']))
+        matched = [t for t in g['texts'] if t['hits']]
         cells.append({
-            'author': author, 'window': window, 'year': hs[0]['year'],
-            'window_index': hs[0]['window_index'], 'window_start': hs[0]['window_start'],
+            'author': author, 'window': window, 'year': g['year'],
+            'window_index': g['window_index'], 'window_start': g['window_start'],
             'score': round(score, 4), 'score_pct': round(score * 100, 1),
-            'matches': sum(d['count'] for d in phrases.values()),
-            'distinct_phrases': len(phrases),
+            'matches': sum(d['count'] for d in ph_all.values()),
+            'distinct_phrases': len(ph_all),
+            'matched_texts': len(matched),
+            'matched_chars': sum(t['len'] for t in matched),
+            'total_texts': len(g['texts']),
+            'total_chars': sum(t['len'] for t in g['texts']),
             'phrases': detail,
+            'texts': [{'issue': t['issue'], 'len': t['len'], 'matches': t['matches'],
+                       'distinct': t['distinct'],
+                       'phrase_score': round(t['phrase_score'], 4),
+                       'structure': round(t['structure'], 4),
+                       'contribution': round(t['contribution'], 4),
+                       'patterns': sorted({h['pattern'] for h in t['hits']})}
+                      for t in matched],
         })
     cells.sort(key=lambda c: (-c['score'], c['author']))
     return {
         'meta': {
-            'formula': 'noisy-OR по фразам: c_i=1-(1-w_i)^min(count,cap); S=1-∏(1-c_i)',
+            'formula': 'вклад текста = noisy-OR(фразы)×structure_factor(объём,разнообразие); '
+                       'ячейка = noisy-OR по текстам',
             'weight_scale': '0..99, нормируется делением на 100',
             'default_weight': DEFAULT_WEIGHT,
             'repeat_cap': REPEAT_CAP,
             'window_months': WINDOW_MONTHS,
-            'windows': sorted({h['window'] for h in hits}),
-            'authors': sorted({(h['author'] or '').strip() or '(без автора)' for h in hits}),
+            'decisive_weight': DECISIVE_WEIGHT,
+            'diverse_min': DIVERSE_MIN,
+            'text_small': TEXT_SMALL, 'text_large': TEXT_LARGE,
+            'structure_levels': {
+                'разнотипные': {'small': 0.90, 'large': 0.95},
+                'определяющая': {'small': 0.95, 'large': 0.70},
+                'однотипные': {'small': 0.75, 'large': 0.70},
+                'одиночный': {'small': 0.55, 'large': 0.50},
+            },
+            'windows': sorted({w for _, w in groups.keys()}),
+            'authors': sorted({a for a, _ in groups.keys()}),
             'issues': sorted({h['issue_file'] for h in hits}),
             'total_matches': len(hits), 'total_cells': len(cells),
         },
@@ -483,16 +602,19 @@ def main():
                     'quote': '\n'.join(pc['text'] for pc in h['pieces'])}
                    for h in all_hits], f, ensure_ascii=False, indent=1)
 
-    summary = build_summary(all_hits)
+    summary = build_summary(all_hits, issues)
     with open(base + '.summary.json', 'w', encoding='utf-8') as f:
         json.dump(summary, f, ensure_ascii=False, indent=1)
     with open(base + '.summary.csv', 'w', encoding='utf-8', newline='') as f:
         w = csv.writer(f)
         w.writerow(['author', 'window', 'year', 'window_index', 'score', 'score_pct',
-                    'matches', 'distinct_phrases', 'top_phrase'])
+                    'matches', 'distinct_phrases', 'matched_texts', 'matched_chars',
+                    'total_texts', 'total_chars', 'top_phrase'])
         for c in summary['cells']:
             w.writerow([c['author'], c['window'], c['year'], c['window_index'],
                         c['score'], c['score_pct'], c['matches'], c['distinct_phrases'],
+                        c['matched_texts'], c['matched_chars'],
+                        c['total_texts'], c['total_chars'],
                         c['phrases'][0]['pattern'] if c['phrases'] else ''])
 
     print(f'\nГотово: {out_html} (+{base}.json)')
