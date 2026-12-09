@@ -775,6 +775,9 @@ def main():
     with open(base + '_quarters.html', 'w', encoding='utf-8') as f:
         f.write(render_quarters(all_hits, issues))
 
+    with open(base + '_authors.txt', 'w', encoding='utf-8') as f:
+        f.write(render_authors_brief(all_hits, issues))
+
     summary = build_summary(all_hits, issues)
     _dump_summary(summary, base, '.summary')
     qsummary = build_summary(all_hits, issues, window_months=3)
@@ -783,6 +786,7 @@ def main():
     print(f'\nГотово: {out_html} (+{base}.json)')
     print(f'По авторам: {base}_authors.html')
     print(f'По кварталам: {base}_quarters.html')
+    print(f'Кратко по авторам (текст): {base}_authors.txt')
     print(f'Сводка: {base}.summary.json, {base}.summary.csv')
     print(f'Сводка по кварталам: {base}.summary_quarters.json, {base}.summary_quarters.csv')
     print(f'Ячеек (автор×окно): {len(summary["cells"])}, совпадений: {len(all_hits)}')
@@ -1037,6 +1041,44 @@ def render_quarters(hits, issues):
     return ('<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">'
             '<title>ФантХабар — отчёт по кварталам</title><style>' + CSS + '</style></head>'
             '<body>' + ''.join(b) + '</body></html>')
+
+
+def render_authors_brief(hits, issues):
+    """Краткий текстовый отчёт по авторам: вхождения без цитат.
+
+    Формат строки вхождения: [вес] правило — источник (выпуск, стр., колонка).
+    Авторы — по убыванию силы сигнала, внутри автора — по убыванию веса.
+    """
+    by_author = {}
+    for author, h in _bin_dedup(hits, issues):
+        by_author.setdefault(author, []).append(h)
+
+    if not by_author:
+        return 'ФантХабар — краткий отчёт по авторам\n\nСовпадений нет.\n'
+
+    strength = {a: _strength(recs) for a, recs in by_author.items()}
+    order = sorted(by_author.keys(), key=lambda a: (-strength[a], a))
+    total = sum(len(v) for v in by_author.values())
+
+    lines = ['ФантХабар — краткий отчёт по авторам (без цитат)',
+             f'Авторов: {len(order)} · вхождений (после дедупликации): {total}',
+             'Формат: [вес] правило — источник (выпуск, стр., колонка)',
+             '']
+    for author in order:
+        recs = sorted(by_author[author],
+                      key=lambda h: (-h['weight'], h['issue_file'], h.get('first_page') or 0))
+        lines.append(f'{author} — сила {strength[author]:.2f} · вхождений: {len(recs)}')
+        for h in recs:
+            star = '⭐ ' if h.get('super') else ''
+            src = h['issue_file']
+            if h.get('first_page'):
+                src += f", стр. {h['first_page']}"
+            pc = h['pieces'][0] if h['pieces'] else {}
+            if pc.get('col'):
+                src += f", {'лев.' if pc['col'] == 'L' else 'прав.'} кол."
+            lines.append(f"  [{h['weight']}] {star}{h['pattern']} — {src}")
+        lines.append('')
+    return '\n'.join(lines)
 
 
 if __name__ == '__main__':
