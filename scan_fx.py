@@ -1,0 +1,449 @@
+#!/usr/bin/env python3
+"""
+scan_fx.py — одноразовый инструмент поиска фраз в выпусках альманаха «ФантХабар».
+
+Что делает:
+  * разбирает выпуски (PDF) с двухколоночной вёрсткой,
+  * ищет фразы из списка (файл phrases.txt),
+  * для каждого совпадения строит окружающую цитату (±N знаков, метки pages),\n  * определяет статью (заголовок раздела) и автора (жирная короткая строка\n    в конце записи, выровненная по правому краю колонки),\n  * сохраняет удобный HTML-отчёт (+ отчёт в JSON для дальнейшего использования).\n\nЗапуск:  python3 scan_fx.py [папка_с_pdf] [файл_фраз] [html_отчёт]\nПо умолчанию: phantabar phrases.txt report.html\n\nЗависимости: pip install pymupdf
+"""
+
+import pymupdf  # PyMuPDF
+import re, sys, os, json, html as htmlmod
+
+# ------------------------------------------------------------- настройки
+CONTEXT_BEFORE = 350     # знаков до фразы в цитате
+CONTEXT_AFTER  = 700     # знаков после фразы в цитате
+SKIP_FIRST_PAGES = 2     # пропускаем обложку и оглавление (стр. 1-2)
+
+HDR_MIN_SIZE = 13.5          # заголовок статьи: жирный текст крупнее этого
+AUTH_MIN, AUTH_MAX = 10.8, 13.5  # автор: жирный текст этого диапазона кегля
+ENTR_MIN, ENTR_MAX = 11.0, 13.5  # подзаголовок записи: жирный, слева
+MRG_FACTOR = 1.8            # порог слияния строк заголовка (в кеглях)
+AUTH_GAP_LEFT = 40          # отступ слева от колонки (выравнивание вправо)
+AUTH_GAP_RIGHT = 35         # близость к правому краю колонки
+AUTH_MAX_LEN = 60
+ENTR_MAX_LEN = 60
+
+# ------------------------------------------------------------- текстовые утилиты
+def normalize_line(t):
+    """Чистка символов строки (длина не меняется — важны координаты совпадений)."""
+    t = t.replace('\u00ad', '').replace('\u00a0', ' ').replace('\u200b', '')
+    return t.replace('χ', 'Х')  # греческая хи в слове «ХАБАР»
+
+
+def norm(s):
+    """Нормализация для поиска: нижний регистр, ё->е, переносы строк = пробел."""
+    return s.lower().replace('ё', 'е').replace('\n', ' ')
+
+# ------------------------------------------------------------- извлечение строк страницы
+def page_lines(page):
+    """Делит страницу на колонки L/R; отбрасывает шапку журнала и номер страницы."""
+    W = page.rect.width
+    mid = W / 2
+    cols = {'L': [], 'R': []}
+    widths = {'L': 0.0, 'R': 0.0}
+    for blk in page.get_text('dict')['blocks']:
+        if blk.get('type') != 0:
+            continue
+        for ln in blk['lines']:
+            spans = [s for s in ln['spans'] if s['text'].strip()]
+            if not spans:
+                continue
+            text = ''.join(s['text'] for s in sorted(spans, key=lambda s: s['bbox'][0]))
+            x0 = min(s['bbox'][0] for s in spans)
+            x1 = max(s['bbox'][2] for s in spans)
+            y  = min(s['bbox'][1] for s in spans)
+            sz = max(s['size'] for s in spans)
+            bold = any(s['flags'] & 16 for s in spans)
+            t = text.strip()
+            if not t:
+                continue
+            # шапка журнала (крупный жирный текст в верхней полосе страницы)
+            if y < 62 and sz >= 14:
+                continue
+            # номер страницы вверху справа
+            if sz >= 16 and y < 70 and x0 > W - 130 and re.fullmatch(r'\d{1,3}', t):
+                continue
+            c = 'L' if (x0 + x1) / 2 <= mid else 'R'
+            cols[c].append((y, x0, x1, sz, bold, normalize_line(t)))
+            widths[c] = max(widths[c], x1)
+    for c in ('L', 'R'):
+        cols[c].sort(key=lambda r: r[0])
+    return cols, widths
+
+
+def uppercase_ratio(t):
+    letters = [ch for ch in t if ch.isalpha()]
+    if not letters:
+        return 0.0
+    return sum(1 for ch in letters if ch.isupper()) / len(letters)
+
+# ------------------------------------------------------------- модель
+class Segment:
+    __slots__ = ('page', 'col', 'text')
+    def __init__(self, page, col, text):
+        self.page, self.col, self.text = page, col, text
+
+
+class Event:
+    __slots__ = ('type', 'seg', 'pos', 'end', 'text', 'y', 'size')
+    def __init__(self, type_, seg, pos, end, text, y, size):
+        self.type, self.seg, self.pos, self.end = type_, seg, pos, end
+        self.text, self.y, self.size = text, y, size
+
+
+# ------------------------------------------------------------- классификация строк
+def classify_line(y, x0, x1, size, bold, text, col_left, col_right):
+    """HEAD — заголовок раздела, ENTR — подзаголовок записи, AUTH — автор, None."""
+    if not bold:
+        return None
+    if size >= HDR_MIN_SIZE:
+        return 'HEAD'
+    gap_left = x0 - col_left
+    # автор: жирный, короткий, прижатый к правому краю колонки
+    if AUTH_MIN <= size < AUTH_MAX and len(text) <= AUTH_MAX_LEN \
+            and gap_left > AUTH_GAP_LEFT and (col_right - x1) < AUTH_GAP_RIGHT:
+        return 'AUTH'
+    # заголовок, набранный КАПСОМ мелким кеглем (только слева, не автор и не служебное)
+    if 11.5 <= size < HDR_MIN_SIZE and len(text) <= 80 and gap_left <= AUTH_GAP_LEFT \
+            and uppercase_ratio(text) >= 0.5 and '(' not in text and '[' not in text:
+        return 'HEAD'
+    # подзаголовок записи: жирный, короткий, слева
+    if ENTR_MIN <= size < ENTR_MAX and len(text) <= ENTR_MAX_LEN and gap_left <= 40:
+        if '[' in text or '(' in text or text.startswith('/'):
+            return None
+        if re.match(r'^\d+\s+(год|года|годы|лет)\b', text):       # «100 лет назад …»
+            return None
+        if re.match(r'^\d{2,4}\s*[-–—]\s*\d{2,4}', text):         # диапазон дат
+            return None
+        return 'ENTR'
+    return None
+
+
+# ------------------------------------------------------------- разбор одного выпуска
+def issue_banner(doc):
+    """Собирает текст шапки журнала (ФАНТ-ХАБАР ГОД №) со стр. 2-3."""
+    for pno in range(1, min(3, len(doc))):
+        d = doc[pno].get_text('dict')
+        W = doc[pno].rect.width
+        parts = []
+        for blk in d['blocks']:
+            if blk.get('type') != 0:
+                continue
+            for ln in blk['lines']:
+                for s in ln['spans']:
+                    x0 = s['bbox'][0]
+                    t = s['text'].strip()
+                    # номер страницы вверху справа — не часть шапки
+                    if x0 > W - 130 and re.fullmatch(r'\d{1,3}', t):
+                        continue
+                    if s['size'] >= 14 and s['bbox'][1] < 70 and t:
+                        parts.append((x0, normalize_line(t)))
+        if parts:
+            parts.sort()
+            raw = ' '.join(p for _, p in parts)
+            if re.search(r'\d{4}\s+\d{1,3}', raw):
+                return ' '.join(raw.split())
+    return ''
+
+
+def analyze_pdf(path):
+    """Возвращает: сегменты (колонки страниц), текст для поиска, события."""
+    doc = pymupdf.open(path)
+    banner = issue_banner(doc)
+    segments, events = [], []
+
+    for pno in range(SKIP_FIRST_PAGES, len(doc)):
+        cols, widths = page_lines(doc[pno])
+        for c in ('L', 'R'):
+            lines = cols[c]
+            if not lines:
+                continue
+            col_left = min(r[1] for r in lines)
+            col_right = widths[c]
+
+            # текст колонки: строки через \n + склейка переносов слов
+            texts, line_off, off = [], [], 0
+            for i, (y, x0, x1, sz, bold, t) in enumerate(lines):
+                if i == 0:
+                    texts.append(t)
+                elif texts[-1].endswith('-') and t and t[0].islower():
+                    texts[-1] = texts[-1][:-1]   # «перенос-слова» -> слитно
+                    off -= 1
+                    texts.append(t)
+                else:
+                    texts.append('\n')
+                    off += 1
+                    texts.append(t)
+                line_off.append(off)
+                off += len(t)
+
+            seg_text = ''.join(texts)
+            segments.append(Segment(pno + 1, c, seg_text))
+
+            # события по строкам: текст берём из склеенного потока (без переносов слов)
+            for i, (y, x0, x1, sz, bold, t) in enumerate(lines):
+                ev = classify_line(y, x0, x1, sz, bold, t, col_left, col_right)
+                if ev:
+                    end = line_off[i + 1] if i + 1 < len(line_off) else len(seg_text)
+                    stext = seg_text[line_off[i]:end]
+                    events.append(Event(ev, len(segments) - 1, line_off[i], end, stext, y, sz))
+
+    # слияние многострочных заголовков / подзаголовков / авторов
+    events.sort(key=lambda e: (e.seg, e.pos))
+    merged = []
+    for e in events:
+        if merged and merged[-1].seg == e.seg:
+            prev = merged[-1]
+            same_grp = (prev.type == e.type) or \
+                       (prev.type == 'HEAD' and e.type == 'ENTR' and e.text and e.text[0].islower())
+            if same_grp and (e.y - prev.y) < MRG_FACTOR * prev.size:
+                prev.end = e.end             # расширяем диапазон строк
+                prev.size = max(prev.size, e.size)
+                prev.y = e.y                 # следующая строка сравнивается с последней
+                continue
+        merged.append(e)
+    # окончательный текст события = непрерывный срез сегмента (переносы слов уже склеены)
+    for e in merged:
+        sg = segments[e.seg].text
+        e.text = ' '.join(sg[e.pos:e.end].split())
+        e.pos = min(e.pos, e.end)
+
+    # общий поток текста для поиска и префиксы сегментов
+    prefix, acc = [], 0
+    for sg in segments:
+        prefix.append(acc)
+        acc += len(sg.text) + 1          # сегменты соединяем '\n'
+    for e in merged:
+        e.pos = prefix[e.seg] + e.pos    # позиции событий в координатах потока
+
+    search = '\n'.join(sg.text for sg in segments)
+    return {
+        'file': os.path.basename(path),
+        'banner': banner,
+        'segments': segments,
+        'prefix': prefix,
+        'search': search,
+        'search_norm': norm(search),
+        'events': merged,
+        'pages': len(doc),
+    }
+
+# ------------------------------------------------------------- атрибуция и цитаты
+def attribute(inv, pos):
+    """Для позиции совпадения: раздел, подзаголовок записи, автор."""
+    events = inv['events']
+    last_head = last_entr = None
+    for e in events:
+        if e.pos > pos:
+            break
+        if e.type == 'HEAD':
+            last_head = e
+        elif e.type == 'ENTR':
+            last_entr = e
+    bounds = [e.pos for e in events if e.type in ('HEAD', 'ENTR', 'AUTH')]
+    seg_start = max((p for p in bounds if p <= pos), default=-1)
+    seg_end = min((p for p in bounds if p > pos), default=10**18)
+    author = ''
+    for e in events:
+        if e.type == 'AUTH' and seg_start <= e.pos <= seg_end:
+            author = e.text
+    return {
+        'section': last_head.text if last_head else '',
+        'entry': last_entr.text if last_entr else '',
+        'author': author,
+    }
+
+
+def quote_pieces(inv, start, end):
+    """Цитата вокруг совпадения; список кусков с метками страниц/колонок."""
+    text = inv['search']
+    n = len(text)
+    q_start = max(0, start - CONTEXT_BEFORE)
+    q_end = min(n, end + CONTEXT_AFTER)
+    while q_start < start and text[q_start] not in ' \n':
+        q_start += 1
+    while q_end > end and text[q_end - 1] not in ' \n':
+        q_end -= 1
+    pref = inv['prefix']
+    pieces = []
+    for i, sg in enumerate(inv['segments']):
+        s0 = max(q_start, pref[i])
+        s1 = min(q_end, pref[i] + len(sg.text))
+        if s0 < s1:
+            pieces.append({'page': sg.page, 'col': sg.col,
+                           'g0': s0, 'g1': s1,
+                           'text': sg.text[s0 - pref[i]: s1 - pref[i]]})
+    return pieces
+
+
+def find_hits(inv, pattern):
+    return [(m.start(), m.end()) for m in pattern.finditer(inv['search_norm'])]
+
+# ------------------------------------------------------------- вспомогательные
+def esc(s):
+    return htmlmod.escape(s, quote=False)
+
+
+def issue_label(banner, fname):
+    if banner:
+        m = re.search(r'(\d{4})\s+(\d{1,3})', banner)
+        if m:
+            return f'ФантХабар, вып. {m.group(2)} ({m.group(1)})'
+    return fname
+
+
+def norm_phrase(p):
+    return norm(' '.join(p.split()))
+
+
+# ------------------------------------------------------------- основной цикл
+def main():
+    pdf_dir = sys.argv[1] if len(sys.argv) > 1 else 'phantabar'
+    phrases_file = sys.argv[2] if len(sys.argv) > 2 else 'phrases.txt'
+    out_html = sys.argv[3] if len(sys.argv) > 3 else 'report.html'
+
+    if not os.path.exists(pdf_dir):
+        sys.exit(f'Папка с PDF не найдена: {pdf_dir}')
+
+    phrases = []
+    with open(phrases_file, encoding='utf-8') as f:
+        for line in f:
+            line = line.strip()
+            if not line or line.startswith('#'):
+                continue
+            phrases.append(line)
+    if not phrases:
+        sys.exit('Список фраз пуст — заполните phrases.txt (по одной фразе на строку).\n'
+                 'Строки «re: …» воспринимаются как регулярное выражение.')
+
+    patterns = []
+    for p in phrases:
+        if p.lower().startswith('re:'):
+            patterns.append(re.compile(p[3:]))
+        else:
+            patterns.append(re.compile(re.escape(norm_phrase(p))))
+
+    files = [f for f in os.listdir(pdf_dir) if f.lower().endswith('.pdf')]
+    files.sort(key=lambda f: int(re.match(r'(\d+)', f).group(1)) if re.match(r'(\d+)', f) else 0)
+
+    issues = []
+    for fn in files:
+        path = os.path.join(pdf_dir, fn)
+        try:
+            inv = analyze_pdf(path)
+        except Exception as ex:
+            print(f'  пропуск {fn}: {ex}', file=sys.stderr)
+            continue
+        issues.append(inv)
+        print(f'{fn}: страниц={inv["pages"]} заголовков='
+              f'{sum(1 for e in inv["events"] if e.type == "HEAD")} '
+              f'авторов={sum(1 for e in inv["events"] if e.type == "AUTH")} '
+              f'подзаголовков={sum(1 for e in inv["events"] if e.type == "ENTR")}')
+
+    hits = {p: [] for p in phrases}
+    for inv in issues:
+        for pi, pat in enumerate(patterns):
+            for ms, me in find_hits(inv, pat):
+                at = attribute(inv, ms)
+                pieces = quote_pieces(inv, ms, me)
+                hits[phrases[pi]].append({
+                    'issue_file': inv['file'],
+                    'issue_label': issue_label(inv['banner'], inv['file']),
+                    'ms': ms, 'me': me,
+                    'first_page': pieces[0]['page'] if pieces else None,
+                    'pieces': pieces, **at,
+                })
+
+    meta = {'files': len(issues), 'issues': [i['file'] for i in issues]}
+    with open(out_html, 'w', encoding='utf-8') as f:
+        f.write(render_html(phrases, hits, meta))
+
+    json_out = os.path.splitext(out_html)[0] + '.json'
+    simple = []
+    for p in phrases:
+        for h in hits[p]:
+            simple.append({'phrase': p, 'issue': h['issue_file'], 'page': h['first_page'],
+                           'section': h['section'], 'entry': h['entry'], 'author': h['author'],
+                           'quote': '\n'.join(pc['text'] for pc in h['pieces'])})
+    with open(json_out, 'w', encoding='utf-8') as f:
+        json.dump(simple, f, ensure_ascii=False, indent=1)
+
+    print(f'\nГотово: {out_html} (+{json_out}). Совпадений: {sum(len(v) for v in hits.values())}')
+
+# ------------------------------------------------------------- HTML-отчёт
+def render_html(phrases, hits, meta):
+    css = """
+    body{font:15px/1.5 system-ui,'Segoe UI',Arial,sans-serif;margin:0;background:#f5f3ee;color:#222}
+    header{padding:26px 34px;background:#24343d;color:#eaf1f4}
+    header h1{margin:0 0 6px;font-size:26px}
+    header p{margin:2px 0;color:#b8c8cf}
+    .wrap{padding:22px 34px;max-width:1120px}
+    .toc{background:#fff;border:1px solid #d8d4c8;border-radius:8px;padding:14px 20px;margin-bottom:22px}
+    .toc b{display:block;margin-bottom:4px}
+    .toc a{display:inline-block;margin:2px 12px 2px 0;color:#245}
+    section{margin-bottom:34px}
+    h2{background:#dfe7df;padding:8px 14px;border-radius:6px;font-size:19px;border-left:5px solid #40566b}
+    .cnt{font-weight:normal;color:#567;font-size:14px}
+    .card{background:#fff;border:1px solid #ddd8cb;border-radius:8px;padding:12px 16px;margin:10px 0}
+    .meta{color:#555;font-size:13px;margin-bottom:8px}
+    .issue{font-weight:700;color:#234}
+    .sec{color:#1a6;}
+    .entry2{color:#674}
+    .author{color:#a64a14;font-weight:600}
+    .quote{background:#faf7ef;border-left:3px solid #cbba9a;padding:10px 12px;font-family:Georgia,'Times New Roman',serif;font-size:15px;line-height:1.4}
+    .quote mark{background:#ffe066;padding:0 1px;font-weight:600}
+    .pg{color:#8a8578;font-size:11px;font-family:system-ui,Segoe UI,Arial,sans-serif}
+    .empty{color:#988;font-style:italic}
+    footer{margin:26px 34px;color:#8a8578;font-size:12px}
+    """
+    total = sum(len(v) for v in hits.values())
+    b = [f'<header><h1>ФантХабар — поиск по фразам</h1>'
+         f'<p>Файлов: {meta["files"]} · фраз: {len(phrases)} · совпадений: {total}</p>'
+         f'<p>Источники: {esc(", ".join(meta["issues"]))}</p></header>']
+    b.append('<div class="wrap"><div class="toc"><b>Содержание:</b>')
+    for i, p in enumerate(phrases):
+        b.append(f'<a href="#ph{i}">{esc(p)} ({len(hits[p])})</a>')
+    b.append('</div>')
+
+    for i, p in enumerate(phrases):
+        b.append(f'<section id="ph{i}"><h2>{esc(p)} <span class="cnt">— {len(hits[p])} совпад.</span></h2>')
+        if not hits[p]:
+            b.append('<p class="empty">не найдено ни одного совпадения</p></section>')
+            continue
+        for h in hits[p]:
+            cards = []
+            for j, pc in enumerate(h['pieces']):
+                core = pc['text']
+                g0, g1 = pc['g0'], pc['g1']
+                lo = max(0, max(h['ms'], g0) - g0)
+                hi = max(0, min(h['me'], g1) - g0)
+                if hi > lo:
+                    out = esc(core[:lo]) + '<mark>' + esc(core[lo:hi]) + '</mark>' + esc(core[hi:])
+                else:
+                    out = esc(core)
+                lab = f'<span class="pg">стр. {pc["page"]}, {"лев." if pc["col"]=="L" else "прав."} кол.</span> '
+                cards.append(lab + out)
+            meta_line = (f'<span class="issue">{esc(h["issue_file"])}</span> · '
+                         f'<i>{esc(h["issue_label"])}</i> · стр. {h["first_page"]}')
+            if h['section']:
+                meta_line += f' · раздел «{esc(h["section"])}»'
+            if h['entry']:
+                meta_line += f' · <span class="entry2">запись «{esc(h["entry"])}»</span>'
+            if h['author']:
+                meta_line += f' · <span class="author">автор: {esc(h["author"])}</span>'
+            b.append(f'<article class="card"><div class="meta">{meta_line}</div>'
+                     f'<div class="quote">{" ".join(cards)}</div></article>')
+        b.append('</section>')
+
+    b.append('</div>')
+    b.append('<footer>Отчёт сформирован scan_fx.py. Авторы и разделы определены эвристически '
+             '(жирная строка в конце записи, прижатая к правому краю колонки); возможны пропуски.</footer>')
+    return ('<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">'
+            '<title>ФантХабар — поиск фраз</title><style>' + css + '</style></head>'
+            '<body>' + ''.join(b) + '</body></html>')
+
+
+if __name__ == '__main__':
+    main()
