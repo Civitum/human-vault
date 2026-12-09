@@ -778,6 +778,9 @@ def main():
     with open(base + '_authors.txt', 'w', encoding='utf-8') as f:
         f.write(render_authors_brief(all_hits, issues))
 
+    with open(base + '_authors_brief.html', 'w', encoding='utf-8') as f:
+        f.write(render_authors_brief_html(all_hits, issues, pdf_dir, base + '_authors_brief.html'))
+
     summary = build_summary(all_hits, issues)
     _dump_summary(summary, base, '.summary')
     qsummary = build_summary(all_hits, issues, window_months=3)
@@ -787,6 +790,7 @@ def main():
     print(f'По авторам: {base}_authors.html')
     print(f'По кварталам: {base}_quarters.html')
     print(f'Кратко по авторам (текст): {base}_authors.txt')
+    print(f'Кратко по авторам (HTML): {base}_authors_brief.html')
     print(f'Сводка: {base}.summary.json, {base}.summary.csv')
     print(f'Сводка по кварталам: {base}.summary_quarters.json, {base}.summary_quarters.csv')
     print(f'Ячеек (автор×окно): {len(summary["cells"])}, совпадений: {len(all_hits)}')
@@ -817,6 +821,10 @@ CSS = """
     .pg{color:#8a8578;font-size:11px;font-family:system-ui,Segoe UI,Arial,sans-serif}
     .empty{color:#988;font-style:italic}
     .patt{font-weight:700;color:#40566b;margin:0 0 6px}
+    .brief .rule{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#6a7680;word-break:break-all}
+    .brief .src{margin-top:4px}
+    .brief .src a{color:#245;font-weight:600}
+    .brief .quote{margin:0 0 8px}
     footer{margin:26px 34px;color:#8a8578;font-size:12px}
     """
 
@@ -916,6 +924,21 @@ def _bin_dedup(hits, issues):
 
 def _strength(recs):
     return sum(SUPER_LOGIT if h.get('super') else logit_w(h['weight']) for h in recs)
+
+
+def _match_snippet(h):
+    """Точный совпавший текст (без окружающего контекста), склеенный по кускам."""
+    parts = []
+    for pc in h['pieces']:
+        core = pc['text']
+        g0, g1 = pc['g0'], pc['g1']
+        lo = max(0, max(h['ms'], g0) - g0)
+        hi = max(0, min(h['me'], g1) - g0)
+        if hi > lo:
+            frag = re.sub(r'\s+', ' ', core[lo:hi]).strip()
+            if frag:
+                parts.append(frag)
+    return ' '.join(parts)
 
 
 def _hit_card(h):
@@ -1044,9 +1067,9 @@ def render_quarters(hits, issues):
 
 
 def render_authors_brief(hits, issues):
-    """Краткий текстовый отчёт по авторам: вхождения без цитат.
+    """Краткий текстовый отчёт по авторам: вхождение + заматченный текст.
 
-    Формат строки вхождения: [вес] правило — источник (выпуск, стр., колонка).
+    Формат строки вхождения: [вес] правило — источник (выпуск, стр., колонка) :: «текст».
     Авторы — по убыванию силы сигнала, внутри автора — по убыванию веса.
     """
     by_author = {}
@@ -1060,9 +1083,9 @@ def render_authors_brief(hits, issues):
     order = sorted(by_author.keys(), key=lambda a: (-strength[a], a))
     total = sum(len(v) for v in by_author.values())
 
-    lines = ['ФантХабар — краткий отчёт по авторам (без цитат)',
+    lines = ['ФантХабар — краткий отчёт по авторам',
              f'Авторов: {len(order)} · вхождений (после дедупликации): {total}',
-             'Формат: [вес] правило — источник (выпуск, стр., колонка)',
+             'Формат: [вес] правило — источник (выпуск, стр., колонка) :: «заматченный текст»',
              '']
     for author in order:
         recs = sorted(by_author[author],
@@ -1076,9 +1099,82 @@ def render_authors_brief(hits, issues):
             pc = h['pieces'][0] if h['pieces'] else {}
             if pc.get('col'):
                 src += f", {'лев.' if pc['col'] == 'L' else 'прав.'} кол."
-            lines.append(f"  [{h['weight']}] {star}{h['pattern']} — {src}")
+            sn = _match_snippet(h)
+            entry = f"  [{h['weight']}] {star}{h['pattern']} — {src}"
+            if sn:
+                entry += f" :: «{sn}»"
+            lines.append(entry)
         lines.append('')
     return '\n'.join(lines)
+
+
+def render_authors_brief_html(hits, issues, pdf_dir, out_html):
+    """Краткий HTML-вариант отчёта по авторам: вхождение + текст + ссылка на PDF.
+
+    Ссылка на выпуск строится относительно HTML-файла, чтобы её можно было открыть
+    прямо из папки (локально), с якорем #page для перехода на страницу.
+    """
+    by_author = {}
+    for author, h in _bin_dedup(hits, issues):
+        by_author.setdefault(author, []).append(h)
+
+    if not by_author:
+        return ('<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">'
+                '<title>ФантХабар — кратко по авторам</title><style>' + CSS + '</style></head>'
+                '<body><p class="empty">Совпадений нет.</p></body></html>')
+
+    strength = {a: _strength(recs) for a, recs in by_author.items()}
+    order = sorted(by_author.keys(), key=lambda a: (-strength[a], a))
+    total = sum(len(v) for v in by_author.values())
+
+    out_dir = os.path.dirname(os.path.abspath(out_html))
+
+    def pdf_link(h):
+        fn = h['issue_file']
+        abs_pdf = os.path.abspath(os.path.join(pdf_dir, fn))
+        href = os.path.relpath(abs_pdf, out_dir).replace(os.sep, '/')
+        page = h.get('first_page')
+        if page:
+            href += f'#page={page}'
+        pc = h['pieces'][0] if h['pieces'] else {}
+        label = fn + (f', стр. {page}' if page else '')
+        if pc.get('col'):
+            label += f", {'лев.' if pc['col'] == 'L' else 'прав.'} кол."
+        return f'<a href="{esc(href)}">{esc(label)}</a>'
+
+    b = [f'<header><h1>ФантХабар — кратко по авторам</h1>'
+         f'<p>Авторов: {len(order)} · вхождений (после дедупликации): {total}</p>'
+         f'<p>У каждого вхождения — вес, правило, заматченный текст и ссылка на выпуск (PDF).</p></header>']
+    b.append('<div class="wrap"><div class="toc"><b>Авторы (по убыванию силы сигнала):</b>')
+    for k, a in enumerate(order):
+        b.append(f'<a href="#au{k}">{esc(a)} ({len(by_author[a])})</a>')
+    b.append('</div>')
+
+    for k, author in enumerate(order):
+        recs = sorted(by_author[author],
+                      key=lambda h: (-h['weight'], h['issue_file'], h.get('first_page') or 0))
+        b.append(f'<section id="au{k}"><h2>{esc(author)} '
+                 f'<span class="cnt">— сила {strength[author]:.2f} · вхождений {len(recs)}</span></h2>')
+        for h in recs:
+            star = '⭐ ' if h.get('super') else ''
+            sn = _match_snippet(h)
+            quote = f'<div class="quote">«{esc(sn)}»</div>' if sn else ''
+            b.append(f'<article class="card brief">'
+                     f'{quote}'
+                     f'<div class="meta">'
+                     f'<div><span class="weight">вес <b>{h["weight"]}</b></span> · '
+                     f'<span class="rule">{star}{esc(h["pattern"])}</span></div>'
+                     f'<div class="src">{pdf_link(h)}</div>'
+                     f'</div></article>')
+        b.append('</section>')
+
+    b.append('</div>')
+    b.append('<footer>Краткий отчёт по авторам сформирован scan_fx.py. Якорь #page в ссылке '
+             'работает не во всех встроенных просмотрщиках PDF — ориентируйтесь по номеру '
+             'страницы и колонке.</footer>')
+    return ('<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">'
+            '<title>ФантХабар — кратко по авторам</title><style>' + CSS + '</style></head>'
+            '<body>' + ''.join(b) + '</body></html>')
 
 
 if __name__ == '__main__':
