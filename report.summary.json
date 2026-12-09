@@ -291,8 +291,8 @@
    "fx034.pdf",
    "fx035.pdf"
   ],
-  "total_matches": 210,
-  "total_cells": 77
+  "total_matches": 180,
+  "total_cells": 67
  },
  "cells": [
   {
@@ -303,7 +303,7 @@
    "window_start": 7,
    "score": 1.0,
    "score_pct": 100.0,
-   "evidence": 18.04,
+   "evidence": 16.649,
    "matches": 11,
    "distinct_phrases": 5,
    "matched_texts": 9,
@@ -344,22 +344,8 @@
      ]
     },
     {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 2,
-     "pages": [
-      52,
-      88
-     ],
-     "issues": [
-      "fx019.pdf",
-      "fx024.pdf"
-     ]
-    },
-    {
      "pattern": "(?:и\\s+)?(?:тут|здесь)\\s+возникает\\s+(?:закономерный\\s+|вполне\\s+естественный\\s+)?вопрос",
-     "weight": 60,
+     "weight": 80,
      "super": false,
      "count": 1,
      "pages": [
@@ -379,6 +365,20 @@
      ],
      "issues": [
       "fx021.pdf"
+     ]
+    },
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 2,
+     "pages": [
+      52,
+      88
+     ],
+     "issues": [
+      "fx019.pdf",
+      "fx024.pdf"
      ]
     }
    ],
@@ -410,10 +410,10 @@
      "len": 4695,
      "matches": 1,
      "distinct": 1,
-     "evidence": 0.536,
-     "phrase_prob": 0.6308,
+     "evidence": -0.65,
+     "phrase_prob": 0.343,
      "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
      ]
     },
     {
@@ -443,8 +443,8 @@
      "len": 3142,
      "matches": 2,
      "distinct": 2,
-     "evidence": 0.17,
-     "phrase_prob": 0.5425,
+     "evidence": 1.151,
+     "phrase_prob": 0.7597,
      "patterns": [
       "(?:и\\s+)?(?:тут|здесь)\\s+возникает\\s+(?:закономерный\\s+|вполне\\s+естественный\\s+)?вопрос",
       "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что",
@@ -456,10 +456,10 @@
      "len": 3627,
      "matches": 1,
      "distinct": 1,
-     "evidence": 0.675,
-     "phrase_prob": 0.6627,
+     "evidence": -0.51,
+     "phrase_prob": 0.3751,
      "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
      ]
     },
     {
@@ -481,7 +481,7 @@
      "evidence": 2.059,
      "phrase_prob": 0.8868,
      "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
       "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
       "это\\s+уже\\s+не\\s+просто\\s+"
      ]
@@ -496,7 +496,7 @@
    "window_start": 7,
    "score": 1.0,
    "score_pct": 100.0,
-   "evidence": 11.347,
+   "evidence": 10.162,
    "matches": 3,
    "distinct_phrases": 3,
    "matched_texts": 2,
@@ -529,8 +529,8 @@
      ]
     },
     {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
      "super": false,
      "count": 1,
      "pages": [
@@ -547,10 +547,10 @@
      "len": 1476,
      "matches": 1,
      "distinct": 1,
-     "evidence": 1.034,
-     "phrase_prob": 0.7378,
+     "evidence": -0.151,
+     "phrase_prob": 0.4623,
      "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
      ]
     },
     {
@@ -574,9 +574,9 @@
    "year": 2025,
    "window_index": 2,
    "window_start": 7,
-   "score": 0.9992,
-   "score_pct": 99.9,
-   "evidence": 7.096,
+   "score": 0.9973,
+   "score_pct": 99.7,
+   "evidence": 5.91,
    "matches": 2,
    "distinct_phrases": 2,
    "matched_texts": 1,
@@ -597,8 +597,8 @@
      ]
     },
     {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
      "super": false,
      "count": 1,
      "pages": [
@@ -615,11 +615,11 @@
      "len": 616,
      "matches": 2,
      "distinct": 2,
-     "evidence": 7.224,
-     "phrase_prob": 0.9993,
+     "evidence": 6.039,
+     "phrase_prob": 0.9976,
      "patterns": [
       "не просто «новый инструмент» — это «смена парадигмы»",
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
       "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
      ]
     }
@@ -631,13 +631,13 @@
    "year": 2026,
    "window_index": 1,
    "window_start": 1,
-   "score": 0.999,
-   "score_pct": 99.9,
-   "evidence": 6.911,
-   "matches": 8,
-   "distinct_phrases": 4,
-   "matched_texts": 7,
-   "matched_chars": 41100,
+   "score": 0.9866,
+   "score_pct": 98.7,
+   "evidence": 4.302,
+   "matches": 7,
+   "distinct_phrases": 3,
+   "matched_texts": 6,
+   "matched_chars": 36316,
    "total_texts": 38,
    "total_chars": 189271,
    "phrases": [
@@ -660,32 +660,6 @@
      ]
     },
     {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 2,
-     "pages": [
-      64,
-      78
-     ],
-     "issues": [
-      "fx026.pdf",
-      "fx027.pdf"
-     ]
-    },
-    {
-     "pattern": "(?:давайте\\s+)?разберемся(?:(?:\\s+вместе|\\s+в\\s+этом\\s+подробнее)|\\b)",
-     "weight": 75,
-     "super": false,
-     "count": 1,
-     "pages": [
-      63
-     ],
-     "issues": [
-      "fx029.pdf"
-     ]
-    },
-    {
      "pattern": "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что",
      "weight": 60,
      "super": false,
@@ -695,6 +669,20 @@
      ],
      "issues": [
       "fx029.pdf"
+     ]
+    },
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 2,
+     "pages": [
+      64,
+      78
+     ],
+     "issues": [
+      "fx026.pdf",
+      "fx027.pdf"
      ]
     }
    ],
@@ -715,10 +703,10 @@
      "len": 5289,
      "matches": 1,
      "distinct": 1,
-     "evidence": 0.466,
-     "phrase_prob": 0.6143,
+     "evidence": -0.72,
+     "phrase_prob": 0.3274,
      "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
      ]
     },
     {
@@ -729,7 +717,7 @@
      "evidence": 1.706,
      "phrase_prob": 0.8463,
      "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
       "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
       "это\\s+уже\\s+не\\s+просто\\s+"
      ]
@@ -742,7 +730,7 @@
      "evidence": 2.109,
      "phrase_prob": 0.8918,
      "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
       "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
       "это\\s+уже\\s+не\\s+просто\\s+"
      ]
@@ -752,10 +740,10 @@
      "len": 8237,
      "matches": 1,
      "distinct": 1,
-     "evidence": 0.176,
-     "phrase_prob": 0.544,
+     "evidence": -1.009,
+     "phrase_prob": 0.2671,
      "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
      ]
     },
     {
@@ -769,16 +757,48 @@
       "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что",
       "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "author": "Алексей Пак",
+   "window": "2026-H1",
+   "year": 2026,
+   "window_index": 1,
+   "window_start": 1,
+   "score": 0.8841,
+   "score_pct": 88.4,
+   "evidence": 2.031,
+   "matches": 1,
+   "distinct_phrases": 1,
+   "matched_texts": 1,
+   "matched_chars": 1961,
+   "total_texts": 9,
+   "total_chars": 11941,
+   "phrases": [
     {
-     "issue": "fx029.pdf",
-     "len": 4784,
+     "pattern": "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
+     "weight": 95,
+     "super": false,
+     "count": 1,
+     "pages": [
+      45
+     ],
+     "issues": [
+      "fx030.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx030.pdf",
+     "len": 1961,
      "matches": 1,
      "distinct": 1,
-     "evidence": 0.237,
-     "phrase_prob": 0.559,
+     "evidence": 2.5,
+     "phrase_prob": 0.9241,
      "patterns": [
-      "(?:давайте\\s+)?разберемся(?:(?:\\s+вместе|\\s+в\\s+этом\\s+подробнее)|\\b)"
+      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
      ]
     }
    ]
@@ -789,9 +809,9 @@
    "year": 2024,
    "window_index": 2,
    "window_start": 7,
-   "score": 0.95,
-   "score_pct": 95.0,
-   "evidence": 2.944,
+   "score": 0.853,
+   "score_pct": 85.3,
+   "evidence": 1.759,
    "matches": 7,
    "distinct_phrases": 3,
    "matched_texts": 7,
@@ -813,18 +833,6 @@
      ]
     },
     {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      49
-     ],
-     "issues": [
-      "fx009.pdf"
-     ]
-    },
-    {
      "pattern": "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что",
      "weight": 60,
      "super": false,
@@ -839,6 +847,18 @@
       "fx008.pdf",
       "fx009.pdf"
      ]
+    },
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      49
+     ],
+     "issues": [
+      "fx009.pdf"
+     ]
     }
    ],
    "texts": [
@@ -847,10 +867,10 @@
      "len": 1436,
      "matches": 1,
      "distinct": 1,
-     "evidence": 1.043,
-     "phrase_prob": 0.7393,
+     "evidence": -0.143,
+     "phrase_prob": 0.4643,
      "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
      ]
     },
     {
@@ -922,607 +942,6 @@
    ]
   },
   {
-   "author": "(без автора)",
-   "window": "2026-H2",
-   "year": 2026,
-   "window_index": 2,
-   "window_start": 7,
-   "score": 0.9482,
-   "score_pct": 94.8,
-   "evidence": 2.907,
-   "matches": 5,
-   "distinct_phrases": 3,
-   "matched_texts": 5,
-   "matched_chars": 9155,
-   "total_texts": 963,
-   "total_chars": 397271,
-   "phrases": [
-    {
-     "pattern": "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
-     "weight": 95,
-     "super": false,
-     "count": 1,
-     "pages": [
-      132
-     ],
-     "issues": [
-      "fx035.pdf"
-     ]
-    },
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 2,
-     "pages": [
-      43,
-      100
-     ],
-     "issues": [
-      "fx032.pdf",
-      "fx035.pdf"
-     ]
-    },
-    {
-     "pattern": "(?:давайте\\s+)?разберемся(?:(?:\\s+вместе|\\s+в\\s+этом\\s+подробнее)|\\b)",
-     "weight": 75,
-     "super": false,
-     "count": 2,
-     "pages": [
-      48,
-      96
-     ],
-     "issues": [
-      "fx034.pdf",
-      "fx035.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx035.pdf",
-     "len": 1390,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.764,
-     "phrase_prob": 0.6823,
-     "patterns": [
-      "(?:давайте\\s+)?разберемся(?:(?:\\s+вместе|\\s+в\\s+этом\\s+подробнее)|\\b)"
-     ]
-    },
-    {
-     "issue": "fx035.pdf",
-     "len": 588,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 1.231,
-     "phrase_prob": 0.774,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    },
-    {
-     "issue": "fx035.pdf",
-     "len": 2616,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 2.386,
-     "phrase_prob": 0.9158,
-     "patterns": [
-      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
-     ]
-    },
-    {
-     "issue": "fx032.pdf",
-     "len": 655,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 1.215,
-     "phrase_prob": 0.7711,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    },
-    {
-     "issue": "fx034.pdf",
-     "len": 3906,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.349,
-     "phrase_prob": 0.5864,
-     "patterns": [
-      "(?:давайте\\s+)?разберемся(?:(?:\\s+вместе|\\s+в\\s+этом\\s+подробнее)|\\b)"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Николай Караев",
-   "window": "2025-H1",
-   "year": 2025,
-   "window_index": 1,
-   "window_start": 1,
-   "score": 0.9264,
-   "score_pct": 92.6,
-   "evidence": 2.533,
-   "matches": 8,
-   "distinct_phrases": 6,
-   "matched_texts": 8,
-   "matched_chars": 20509,
-   "total_texts": 121,
-   "total_chars": 169776,
-   "phrases": [
-    {
-     "pattern": "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
-     "weight": 95,
-     "super": false,
-     "count": 1,
-     "pages": [
-      104
-     ],
-     "issues": [
-      "fx015.pdf"
-     ]
-    },
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 2,
-     "pages": [
-      39,
-      45
-     ],
-     "issues": [
-      "fx015.pdf"
-     ]
-    },
-    {
-     "pattern": "это\\s+уже\\s+(?:совсем|совершенно|принципиально)\\s+(?:другая\\s+история|другой\\s+уровень)",
-     "weight": 70,
-     "super": false,
-     "count": 2,
-     "pages": [
-      41,
-      61
-     ],
-     "issues": [
-      "fx013.pdf",
-      "fx015.pdf"
-     ]
-    },
-    {
-     "pattern": "(?:но\\s+это\\s+еще\\s+не\\s+все|и\\s+это\\s+только\\s+начало)",
-     "weight": 70,
-     "super": false,
-     "count": 1,
-     "pages": [
-      43
-     ],
-     "issues": [
-      "fx015.pdf"
-     ]
-    },
-    {
-     "pattern": "дело\\s+не\\s+в\\s+[^.!?\\n]{1,100},?\\s+а\\s+в\\s+",
-     "weight": 65,
-     "super": false,
-     "count": 1,
-     "pages": [
-      57
-     ],
-     "issues": [
-      "fx016.pdf"
-     ]
-    },
-    {
-     "pattern": "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)",
-     "weight": 55,
-     "super": false,
-     "count": 1,
-     "pages": [
-      65
-     ],
-     "issues": [
-      "fx015.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx015.pdf",
-     "len": 2032,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.929,
-     "phrase_prob": 0.7168,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    },
-    {
-     "issue": "fx015.pdf",
-     "len": 2092,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.379,
-     "phrase_prob": 0.5936,
-     "patterns": [
-      "(?:но\\s+это\\s+еще\\s+не\\s+все|и\\s+это\\s+только\\s+начало)"
-     ]
-    },
-    {
-     "issue": "fx015.pdf",
-     "len": 3357,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.714,
-     "phrase_prob": 0.6712,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    },
-    {
-     "issue": "fx015.pdf",
-     "len": 970,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.603,
-     "phrase_prob": 0.6463,
-     "patterns": [
-      "это\\s+уже\\s+(?:совсем|совершенно|принципиально)\\s+(?:другая\\s+история|другой\\s+уровень)"
-     ]
-    },
-    {
-     "issue": "fx015.pdf",
-     "len": 3963,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.557,
-     "phrase_prob": 0.3644,
-     "patterns": [
-      "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)"
-     ]
-    },
-    {
-     "issue": "fx015.pdf",
-     "len": 3400,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 2.266,
-     "phrase_prob": 0.906,
-     "patterns": [
-      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
-     ]
-    },
-    {
-     "issue": "fx013.pdf",
-     "len": 1760,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.44,
-     "phrase_prob": 0.6082,
-     "patterns": [
-      "это\\s+уже\\s+(?:совсем|совершенно|принципиально)\\s+(?:другая\\s+история|другой\\s+уровень)"
-     ]
-    },
-    {
-     "issue": "fx016.pdf",
-     "len": 2935,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.01,
-     "phrase_prob": 0.5025,
-     "patterns": [
-      "дело\\s+не\\s+в\\s+[^.!?\\n]{1,100},?\\s+а\\s+в\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Вертер де Гёте",
-   "window": "2026-H1",
-   "year": 2026,
-   "window_index": 1,
-   "window_start": 1,
-   "score": 0.918,
-   "score_pct": 91.8,
-   "evidence": 2.415,
-   "matches": 2,
-   "distinct_phrases": 2,
-   "matched_texts": 2,
-   "matched_chars": 4781,
-   "total_texts": 21,
-   "total_chars": 28152,
-   "phrases": [
-    {
-     "pattern": "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
-     "weight": 95,
-     "super": false,
-     "count": 1,
-     "pages": [
-      43
-     ],
-     "issues": [
-      "fx025.pdf"
-     ]
-    },
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      46
-     ],
-     "issues": [
-      "fx027.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx027.pdf",
-     "len": 2011,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.932,
-     "phrase_prob": 0.7175,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    },
-    {
-     "issue": "fx025.pdf",
-     "len": 2770,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 2.361,
-     "phrase_prob": 0.9138,
-     "patterns": [
-      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Алексей Севериан",
-   "window": "2026-H2",
-   "year": 2026,
-   "window_index": 2,
-   "window_start": 7,
-   "score": 0.8974,
-   "score_pct": 89.7,
-   "evidence": 2.169,
-   "matches": 5,
-   "distinct_phrases": 3,
-   "matched_texts": 5,
-   "matched_chars": 20732,
-   "total_texts": 33,
-   "total_chars": 129853,
-   "phrases": [
-    {
-     "pattern": "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
-     "weight": 95,
-     "super": false,
-     "count": 1,
-     "pages": [
-      33
-     ],
-     "issues": [
-      "fx032.pdf"
-     ]
-    },
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 3,
-     "pages": [
-      42,
-      86,
-      129
-     ],
-     "issues": [
-      "fx031.pdf",
-      "fx032.pdf",
-      "fx034.pdf"
-     ]
-    },
-    {
-     "pattern": "нельзя\\s+не\\s+упомянуть",
-     "weight": 70,
-     "super": false,
-     "count": 1,
-     "pages": [
-      120
-     ],
-     "issues": [
-      "fx035.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx031.pdf",
-     "len": 2764,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.804,
-     "phrase_prob": 0.6909,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    },
-    {
-     "issue": "fx035.pdf",
-     "len": 1950,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.404,
-     "phrase_prob": 0.5998,
-     "patterns": [
-      "нельзя\\s+не\\s+упомянуть"
-     ]
-    },
-    {
-     "issue": "fx032.pdf",
-     "len": 3688,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 2.225,
-     "phrase_prob": 0.9025,
-     "patterns": [
-      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
-     ]
-    },
-    {
-     "issue": "fx032.pdf",
-     "len": 7021,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.286,
-     "phrase_prob": 0.5709,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    },
-    {
-     "issue": "fx034.pdf",
-     "len": 5309,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.463,
-     "phrase_prob": 0.6138,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Алексей Пак",
-   "window": "2026-H1",
-   "year": 2026,
-   "window_index": 1,
-   "window_start": 1,
-   "score": 0.8841,
-   "score_pct": 88.4,
-   "evidence": 2.031,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 1961,
-   "total_texts": 9,
-   "total_chars": 11941,
-   "phrases": [
-    {
-     "pattern": "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
-     "weight": 95,
-     "super": false,
-     "count": 1,
-     "pages": [
-      45
-     ],
-     "issues": [
-      "fx030.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx030.pdf",
-     "len": 1961,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 2.5,
-     "phrase_prob": 0.9241,
-     "patterns": [
-      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Василий Владимирский",
-   "window": "2026-H2",
-   "year": 2026,
-   "window_index": 2,
-   "window_start": 7,
-   "score": 0.8638,
-   "score_pct": 86.4,
-   "evidence": 1.847,
-   "matches": 3,
-   "distinct_phrases": 2,
-   "matched_texts": 3,
-   "matched_chars": 14545,
-   "total_texts": 39,
-   "total_chars": 66299,
-   "phrases": [
-    {
-     "pattern": "(?:и|а)\\s+вот\\s+(?:тут|здесь)\\s+начинается\\s+самое\\s+интересное",
-     "weight": 95,
-     "super": false,
-     "count": 1,
-     "pages": [
-      86
-     ],
-     "issues": [
-      "fx035.pdf"
-     ]
-    },
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 2,
-     "pages": [
-      24,
-      129
-     ],
-     "issues": [
-      "fx031.pdf",
-      "fx035.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx031.pdf",
-     "len": 2613,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.829,
-     "phrase_prob": 0.6961,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    },
-    {
-     "issue": "fx035.pdf",
-     "len": 9386,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 1.641,
-     "phrase_prob": 0.8377,
-     "patterns": [
-      "(?:и|а)\\s+вот\\s+(?:тут|здесь)\\s+начинается\\s+самое\\s+интересное"
-     ]
-    },
-    {
-     "issue": "fx035.pdf",
-     "len": 2546,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.84,
-     "phrase_prob": 0.6984,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    }
-   ]
-  },
-  {
    "author": "Инар Искендирова",
    "window": "2026-H1",
    "year": 2026,
@@ -1566,76 +985,20 @@
    ]
   },
   {
-   "author": "Сергей Карелов",
-   "window": "2025-H1",
-   "year": 2025,
+   "author": "Вертер де Гёте",
+   "window": "2026-H1",
+   "year": 2026,
    "window_index": 1,
    "window_start": 1,
-   "score": 0.782,
-   "score_pct": 78.2,
-   "evidence": 1.277,
+   "score": 0.7737,
+   "score_pct": 77.4,
+   "evidence": 1.229,
    "matches": 2,
-   "distinct_phrases": 1,
+   "distinct_phrases": 2,
    "matched_texts": 2,
-   "matched_chars": 5868,
-   "total_texts": 6,
-   "total_chars": 7415,
-   "phrases": [
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 2,
-     "pages": [
-      41,
-      85
-     ],
-     "issues": [
-      "fx013.pdf",
-      "fx015.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx015.pdf",
-     "len": 4175,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.601,
-     "phrase_prob": 0.6459,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    },
-    {
-     "issue": "fx013.pdf",
-     "len": 1693,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.992,
-     "phrase_prob": 0.7294,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Николай Караев",
-   "window": "2024-H2",
-   "year": 2024,
-   "window_index": 2,
-   "window_start": 7,
-   "score": 0.7361,
-   "score_pct": 73.6,
-   "evidence": 1.026,
-   "matches": 8,
-   "distinct_phrases": 6,
-   "matched_texts": 7,
-   "matched_chars": 20288,
-   "total_texts": 182,
-   "total_chars": 316148,
+   "matched_chars": 4781,
+   "total_texts": 21,
+   "total_chars": 28152,
    "phrases": [
     {
      "pattern": "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
@@ -1643,572 +1006,46 @@
      "super": false,
      "count": 1,
      "pages": [
-      87
-     ],
-     "issues": [
-      "fx012.pdf"
-     ]
-    },
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 2,
-     "pages": [
-      48,
-      133
-     ],
-     "issues": [
-      "fx008.pdf"
-     ]
-    },
-    {
-     "pattern": "(?:если\\s+(?:посмотреть|копнуть)\\s+глубже|на\\s+более\\s+глубоком\\s+уровне)",
-     "weight": 70,
-     "super": false,
-     "count": 1,
-     "pages": [
-      102
-     ],
-     "issues": [
-      "fx008.pdf"
-     ]
-    },
-    {
-     "pattern": "(?:здесь\\s+)?есть\\s+один\\s+(?:важный\\s+)?(?:момент|нюанс)",
-     "weight": 65,
-     "super": false,
-     "count": 1,
-     "pages": [
-      91
-     ],
-     "issues": [
-      "fx009.pdf"
-     ]
-    },
-    {
-     "pattern": "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)",
-     "weight": 55,
-     "super": false,
-     "count": 2,
-     "pages": [
-      18,
-      33
-     ],
-     "issues": [
-      "fx007.pdf",
-      "fx009.pdf"
-     ]
-    },
-    {
-     "pattern": "(?:на\\s+(?:фундаментальном|концептуальном)\\s+уровне|в\\s+широком\\s+смысле\\s+слова)",
-     "weight": 55,
-     "super": false,
-     "count": 1,
-     "pages": [
-      18
-     ],
-     "issues": [
-      "fx009.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx007.pdf",
-     "len": 823,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.011,
-     "phrase_prob": 0.4974,
-     "patterns": [
-      "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)"
-     ]
-    },
-    {
-     "issue": "fx009.pdf",
-     "len": 2354,
-     "matches": 2,
-     "distinct": 2,
-     "evidence": -0.113,
-     "phrase_prob": 0.4718,
-     "patterns": [
-      "(?:на\\s+(?:фундаментальном|концептуальном)\\s+уровне|в\\s+широком\\s+смысле\\s+слова)",
-      "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)"
-     ]
-    },
-    {
-     "issue": "fx009.pdf",
-     "len": 3687,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.1,
-     "phrase_prob": 0.4749,
-     "patterns": [
-      "(?:здесь\\s+)?есть\\s+один\\s+(?:важный\\s+)?(?:момент|нюанс)"
-     ]
-    },
-    {
-     "issue": "fx012.pdf",
-     "len": 1561,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 2.576,
-     "phrase_prob": 0.9293,
-     "patterns": [
-      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
-     ]
-    },
-    {
-     "issue": "fx008.pdf",
-     "len": 6790,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.308,
-     "phrase_prob": 0.5764,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    },
-    {
-     "issue": "fx008.pdf",
-     "len": 3795,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.113,
-     "phrase_prob": 0.5282,
-     "patterns": [
-      "(?:если\\s+(?:посмотреть|копнуть)\\s+глубже|на\\s+более\\s+глубоком\\s+уровне)"
-     ]
-    },
-    {
-     "issue": "fx008.pdf",
-     "len": 1278,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 1.075,
-     "phrase_prob": 0.7456,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Сергей Карелов",
-   "window": "2026-H2",
-   "year": 2026,
-   "window_index": 2,
-   "window_start": 7,
-   "score": 0.7276,
-   "score_pct": 72.8,
-   "evidence": 0.982,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 948,
-   "total_texts": 7,
-   "total_chars": 3571,
-   "phrases": [
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
       43
      ],
      "issues": [
-      "fx032.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx032.pdf",
-     "len": 948,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 1.147,
-     "phrase_prob": 0.7589,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Николай Корнацкий",
-   "window": "2025-H1",
-   "year": 2025,
-   "window_index": 1,
-   "window_start": 1,
-   "score": 0.7147,
-   "score_pct": 71.5,
-   "evidence": 0.918,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 1660,
-   "total_texts": 1,
-   "total_chars": 1660,
-   "phrases": [
-    {
-     "pattern": "(?:коротко|проще|иными|другими)\\s+говоря",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      71
-     ],
-     "issues": [
-      "fx016.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx016.pdf",
-     "len": 1660,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.998,
-     "phrase_prob": 0.7307,
-     "patterns": [
-      "(?:коротко|проще|иными|другими)\\s+говоря"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "(без автора)",
-   "window": "2024-H1",
-   "year": 2024,
-   "window_index": 1,
-   "window_start": 1,
-   "score": 0.6933,
-   "score_pct": 69.3,
-   "evidence": 0.816,
-   "matches": 5,
-   "distinct_phrases": 4,
-   "matched_texts": 5,
-   "matched_chars": 11739,
-   "total_texts": 594,
-   "total_chars": 122838,
-   "phrases": [
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 2,
-     "pages": [
-      30,
-      106
-     ],
-     "issues": [
-      "fx005.pdf",
-      "fx006.pdf"
+      "fx025.pdf"
      ]
     },
     {
-     "pattern": "(?:коротко|проще|иными|другими)\\s+говоря",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      48
-     ],
-     "issues": [
-      "fx006.pdf"
-     ]
-    },
-    {
-     "pattern": "(?:если\\s+(?:посмотреть|копнуть)\\s+глубже|на\\s+более\\s+глубоком\\s+уровне)",
-     "weight": 70,
-     "super": false,
-     "count": 1,
-     "pages": [
-      101
-     ],
-     "issues": [
-      "fx006.pdf"
-     ]
-    },
-    {
-     "pattern": "(?:и\\s+это\\s+)?(?:действительно|крайне)\\s+важно",
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
      "weight": 55,
      "super": false,
      "count": 1,
      "pages": [
-      16
+      46
      ],
      "issues": [
-      "fx004.pdf"
+      "fx027.pdf"
      ]
     }
    ],
    "texts": [
     {
-     "issue": "fx005.pdf",
-     "len": 4012,
+     "issue": "fx027.pdf",
+     "len": 2011,
      "matches": 1,
      "distinct": 1,
-     "evidence": 0.623,
-     "phrase_prob": 0.6508,
+     "evidence": -0.253,
+     "phrase_prob": 0.437,
      "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
      ]
     },
     {
-     "issue": "fx004.pdf",
-     "len": 1676,
+     "issue": "fx025.pdf",
+     "len": 2770,
      "matches": 1,
      "distinct": 1,
-     "evidence": -0.191,
-     "phrase_prob": 0.4525,
+     "evidence": 2.361,
+     "phrase_prob": 0.9138,
      "patterns": [
-      "(?:и\\s+это\\s+)?(?:действительно|крайне)\\s+важно"
-     ]
-    },
-    {
-     "issue": "fx006.pdf",
-     "len": 3843,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.645,
-     "phrase_prob": 0.656,
-     "patterns": [
-      "(?:коротко|проще|иными|другими)\\s+говоря"
-     ]
-    },
-    {
-     "issue": "fx006.pdf",
-     "len": 1739,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.444,
-     "phrase_prob": 0.6092,
-     "patterns": [
-      "(?:если\\s+(?:посмотреть|копнуть)\\s+глубже|на\\s+более\\s+глубоком\\s+уровне)"
-     ]
-    },
-    {
-     "issue": "fx006.pdf",
-     "len": 469,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 1.261,
-     "phrase_prob": 0.7791,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Алексей Пак",
-   "window": "2025-H2",
-   "year": 2025,
-   "window_index": 2,
-   "window_start": 7,
-   "score": 0.682,
-   "score_pct": 68.2,
-   "evidence": 0.763,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 460,
-   "total_texts": 14,
-   "total_chars": 12964,
-   "phrases": [
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      96
-     ],
-     "issues": [
-      "fx024.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx024.pdf",
-     "len": 460,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 1.263,
-     "phrase_prob": 0.7795,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Фёдор Панфилов",
-   "window": "2026-H2",
-   "year": 2026,
-   "window_index": 2,
-   "window_start": 7,
-   "score": 0.6467,
-   "score_pct": 64.7,
-   "evidence": 0.605,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 2572,
-   "total_texts": 5,
-   "total_chars": 5188,
-   "phrases": [
-    {
-     "pattern": "я\\s+бы\\s+сказал,?\\s+что",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      64
-     ],
-     "issues": [
-      "fx031.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx031.pdf",
-     "len": 2572,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.835,
-     "phrase_prob": 0.6975,
-     "patterns": [
-      "я\\s+бы\\s+сказал,?\\s+что"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Макс Фрай",
-   "window": "2025-H1",
-   "year": 2025,
-   "window_index": 1,
-   "window_start": 1,
-   "score": 0.641,
-   "score_pct": 64.1,
-   "evidence": 0.58,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 2937,
-   "total_texts": 2,
-   "total_chars": 4365,
-   "phrases": [
-    {
-     "pattern": "(?:коротко|проще|иными|другими)\\s+говоря",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      92
-     ],
-     "issues": [
-      "fx018.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx018.pdf",
-     "len": 2937,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.777,
-     "phrase_prob": 0.685,
-     "patterns": [
-      "(?:коротко|проще|иными|другими)\\s+говоря"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Василий Владимирский",
-   "window": "2026-H1",
-   "year": 2026,
-   "window_index": 1,
-   "window_start": 1,
-   "score": 0.6244,
-   "score_pct": 62.4,
-   "evidence": 0.508,
-   "matches": 3,
-   "distinct_phrases": 2,
-   "matched_texts": 3,
-   "matched_chars": 11132,
-   "total_texts": 58,
-   "total_chars": 95072,
-   "phrases": [
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 2,
-     "pages": [
-      59,
-      94
-     ],
-     "issues": [
-      "fx029.pdf",
-      "fx030.pdf"
-     ]
-    },
-    {
-     "pattern": "(?:вот\\s+)?(?:тут|здесь)-то\\s+и\\s+начинается",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      59
-     ],
-     "issues": [
-      "fx029.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx030.pdf",
-     "len": 8055,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.192,
-     "phrase_prob": 0.5478,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    },
-    {
-     "issue": "fx029.pdf",
-     "len": 2286,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.884,
-     "phrase_prob": 0.7076,
-     "patterns": [
-      "(?:вот\\s+)?(?:тут|здесь)-то\\s+и\\s+начинается"
-     ]
-    },
-    {
-     "issue": "fx029.pdf",
-     "len": 791,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 1.183,
-     "phrase_prob": 0.7654,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
+      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
      ]
     }
    ]
@@ -2389,391 +1226,184 @@
    ]
   },
   {
-   "author": "Денис Лукьянов",
+   "author": "Николай Караев",
    "window": "2025-H1",
    "year": 2025,
    "window_index": 1,
    "window_start": 1,
-   "score": 0.5413,
-   "score_pct": 54.1,
-   "evidence": 0.166,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 1742,
-   "total_texts": 36,
-   "total_chars": 81849,
+   "score": 0.5403,
+   "score_pct": 54.0,
+   "evidence": 0.161,
+   "matches": 8,
+   "distinct_phrases": 6,
+   "matched_texts": 8,
+   "matched_chars": 20509,
+   "total_texts": 121,
+   "total_chars": 169776,
    "phrases": [
     {
-     "pattern": "(?:отличный|хороший)\\s+вопрос",
-     "weight": 90,
+     "pattern": "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
+     "weight": 95,
      "super": false,
      "count": 1,
      "pages": [
-      55
+      104
      ],
      "issues": [
-      "fx013.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx013.pdf",
-     "len": 1742,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 1.793,
-     "phrase_prob": 0.8573,
-     "patterns": [
-      "(?:отличный|хороший)\\s+вопрос"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "СК",
-   "window": "2024-H1",
-   "year": 2024,
-   "window_index": 1,
-   "window_start": 1,
-   "score": 0.5353,
-   "score_pct": 53.5,
-   "evidence": 0.142,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 2497,
-   "total_texts": 14,
-   "total_chars": 20528,
-   "phrases": [
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      49
-     ],
-     "issues": [
-      "fx001.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx001.pdf",
-     "len": 2497,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.848,
-     "phrase_prob": 0.7001,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Инар Искендирова",
-   "window": "2024-H2",
-   "year": 2024,
-   "window_index": 2,
-   "window_start": 7,
-   "score": 0.5268,
-   "score_pct": 52.7,
-   "evidence": 0.107,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 1185,
-   "total_texts": 29,
-   "total_chars": 33679,
-   "phrases": [
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      123
-     ],
-     "issues": [
-      "fx009.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx009.pdf",
-     "len": 1185,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 1.095,
-     "phrase_prob": 0.7493,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "RocketMan",
-   "window": "2025-H1",
-   "year": 2025,
-   "window_index": 1,
-   "window_start": 1,
-   "score": 0.5045,
-   "score_pct": 50.5,
-   "evidence": 0.018,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 4064,
-   "total_texts": 9,
-   "total_chars": 16357,
-   "phrases": [
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      84
-     ],
-     "issues": [
-      "fx017.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx017.pdf",
-     "len": 4064,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.616,
-     "phrase_prob": 0.6492,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Анастасия Шевченко",
-   "window": "2026-H1",
-   "year": 2026,
-   "window_index": 1,
-   "window_start": 1,
-   "score": 0.5019,
-   "score_pct": 50.2,
-   "evidence": 0.008,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 3416,
-   "total_texts": 8,
-   "total_chars": 20177,
-   "phrases": [
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      55
-     ],
-     "issues": [
-      "fx027.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx027.pdf",
-     "len": 3416,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.705,
-     "phrase_prob": 0.6693,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Мир фантастики",
-   "window": "2025-H2",
-   "year": 2025,
-   "window_index": 2,
-   "window_start": 7,
-   "score": 0.4991,
-   "score_pct": 49.9,
-   "evidence": -0.004,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 787,
-   "total_texts": 18,
-   "total_chars": 4579,
-   "phrases": [
-    {
-     "pattern": "в\\s+современном\\s+мире",
-     "weight": 60,
-     "super": false,
-     "count": 1,
-     "pages": [
-      46
-     ],
-     "issues": [
-      "fx019.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx019.pdf",
-     "len": 787,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.203,
-     "phrase_prob": 0.5505,
-     "patterns": [
-      "в\\s+современном\\s+мире"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "RocketMan",
-   "window": "2026-H2",
-   "year": 2026,
-   "window_index": 2,
-   "window_start": 7,
-   "score": 0.4968,
-   "score_pct": 49.7,
-   "evidence": -0.013,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 2948,
-   "total_texts": 13,
-   "total_chars": 23981,
-   "phrases": [
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      29
-     ],
-     "issues": [
-      "fx034.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx034.pdf",
-     "len": 2948,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.775,
-     "phrase_prob": 0.6847,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "(без автора)",
-   "window": "2025-H1",
-   "year": 2025,
-   "window_index": 1,
-   "window_start": 1,
-   "score": 0.4953,
-   "score_pct": 49.5,
-   "evidence": -0.019,
-   "matches": 3,
-   "distinct_phrases": 3,
-   "matched_texts": 3,
-   "matched_chars": 2232,
-   "total_texts": 680,
-   "total_chars": 186273,
-   "phrases": [
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      94
-     ],
-     "issues": [
-      "fx018.pdf"
+      "fx015.pdf"
      ]
     },
     {
-     "pattern": "(?:давайте\\s+)?разберемся(?:(?:\\s+вместе|\\s+в\\s+этом\\s+подробнее)|\\b)",
-     "weight": 75,
+     "pattern": "это\\s+уже\\s+(?:совсем|совершенно|принципиально)\\s+(?:другая\\s+история|другой\\s+уровень)",
+     "weight": 70,
      "super": false,
-     "count": 1,
+     "count": 2,
      "pages": [
-      96
+      41,
+      61
      ],
      "issues": [
-      "fx014.pdf"
+      "fx013.pdf",
+      "fx015.pdf"
      ]
     },
     {
-     "pattern": "с\\s+одной\\s+стороны,?\\s+[^.!?\\n]{1,100},?\\s+с\\s+другой\\s+стороны",
-     "weight": 60,
+     "pattern": "(?:но\\s+это\\s+еще\\s+не\\s+все|и\\s+это\\s+только\\s+начало)",
+     "weight": 70,
      "super": false,
      "count": 1,
      "pages": [
-      50
+      43
+     ],
+     "issues": [
+      "fx015.pdf"
+     ]
+    },
+    {
+     "pattern": "дело\\s+не\\s+в\\s+[^.!?\\n]{1,100},?\\s+а\\s+в\\s+",
+     "weight": 65,
+     "super": false,
+     "count": 1,
+     "pages": [
+      57
      ],
      "issues": [
       "fx016.pdf"
      ]
+    },
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 2,
+     "pages": [
+      39,
+      45
+     ],
+     "issues": [
+      "fx015.pdf"
+     ]
+    },
+    {
+     "pattern": "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      65
+     ],
+     "issues": [
+      "fx015.pdf"
+     ]
     }
    ],
    "texts": [
     {
-     "issue": "fx018.pdf",
-     "len": 692,
+     "issue": "fx015.pdf",
+     "len": 2032,
      "matches": 1,
      "distinct": 1,
-     "evidence": 1.206,
-     "phrase_prob": 0.7696,
+     "evidence": -0.257,
+     "phrase_prob": 0.4361,
      "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
      ]
     },
     {
-     "issue": "fx014.pdf",
-     "len": 569,
+     "issue": "fx015.pdf",
+     "len": 2092,
      "matches": 1,
      "distinct": 1,
-     "evidence": 0.948,
-     "phrase_prob": 0.7207,
+     "evidence": 0.379,
+     "phrase_prob": 0.5936,
      "patterns": [
-      "(?:давайте\\s+)?разберемся(?:(?:\\s+вместе|\\s+в\\s+этом\\s+подробнее)|\\b)"
+      "(?:но\\s+это\\s+еще\\s+не\\s+все|и\\s+это\\s+только\\s+начало)"
+     ]
+    },
+    {
+     "issue": "fx015.pdf",
+     "len": 3357,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.472,
+     "phrase_prob": 0.3842,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    },
+    {
+     "issue": "fx015.pdf",
+     "len": 970,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 0.603,
+     "phrase_prob": 0.6463,
+     "patterns": [
+      "это\\s+уже\\s+(?:совсем|совершенно|принципиально)\\s+(?:другая\\s+история|другой\\s+уровень)"
+     ]
+    },
+    {
+     "issue": "fx015.pdf",
+     "len": 3963,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.557,
+     "phrase_prob": 0.3644,
+     "patterns": [
+      "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)"
+     ]
+    },
+    {
+     "issue": "fx015.pdf",
+     "len": 3400,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 2.266,
+     "phrase_prob": 0.906,
+     "patterns": [
+      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
+     ]
+    },
+    {
+     "issue": "fx013.pdf",
+     "len": 1760,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 0.44,
+     "phrase_prob": 0.6082,
+     "patterns": [
+      "это\\s+уже\\s+(?:совсем|совершенно|принципиально)\\s+(?:другая\\s+история|другой\\s+уровень)"
      ]
     },
     {
      "issue": "fx016.pdf",
-     "len": 971,
+     "len": 2935,
      "matches": 1,
      "distinct": 1,
-     "evidence": 0.161,
-     "phrase_prob": 0.5401,
+     "evidence": 0.01,
+     "phrase_prob": 0.5025,
      "patterns": [
-      "с\\s+одной\\s+стороны,?\\s+[^.!?\\n]{1,100},?\\s+с\\s+другой\\s+стороны"
+      "дело\\s+не\\s+в\\s+[^.!?\\n]{1,100},?\\s+а\\s+в\\s+"
      ]
     }
    ]
@@ -2908,211 +1538,6 @@
    ]
   },
   {
-   "author": "Алексей Севериан",
-   "window": "2025-H1",
-   "year": 2025,
-   "window_index": 1,
-   "window_start": 1,
-   "score": 0.4631,
-   "score_pct": 46.3,
-   "evidence": -0.148,
-   "matches": 13,
-   "distinct_phrases": 4,
-   "matched_texts": 11,
-   "matched_chars": 46327,
-   "total_texts": 51,
-   "total_chars": 198493,
-   "phrases": [
-    {
-     "pattern": "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
-     "weight": 95,
-     "super": false,
-     "count": 2,
-     "pages": [
-      83,
-      118
-     ],
-     "issues": [
-      "fx015.pdf",
-      "fx016.pdf"
-     ]
-    },
-    {
-     "pattern": "я\\s+бы\\s+сказал,?\\s+что",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      45
-     ],
-     "issues": [
-      "fx015.pdf"
-     ]
-    },
-    {
-     "pattern": "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что",
-     "weight": 60,
-     "super": false,
-     "count": 8,
-     "pages": [
-      52,
-      53,
-      53,
-      70,
-      86,
-      92,
-      108,
-      117
-     ],
-     "issues": [
-      "fx013.pdf",
-      "fx014.pdf",
-      "fx015.pdf",
-      "fx016.pdf"
-     ]
-    },
-    {
-     "pattern": "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)",
-     "weight": 55,
-     "super": false,
-     "count": 2,
-     "pages": [
-      53,
-      69
-     ],
-     "issues": [
-      "fx014.pdf",
-      "fx016.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx014.pdf",
-     "len": 4502,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.626,
-     "phrase_prob": 0.3484,
-     "patterns": [
-      "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)"
-     ]
-    },
-    {
-     "issue": "fx014.pdf",
-     "len": 3863,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.338,
-     "phrase_prob": 0.4162,
-     "patterns": [
-      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
-     ]
-    },
-    {
-     "issue": "fx014.pdf",
-     "len": 4113,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.372,
-     "phrase_prob": 0.4081,
-     "patterns": [
-      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
-     ]
-    },
-    {
-     "issue": "fx015.pdf",
-     "len": 4461,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.565,
-     "phrase_prob": 0.6375,
-     "patterns": [
-      "я\\s+бы\\s+сказал,?\\s+что"
-     ]
-    },
-    {
-     "issue": "fx015.pdf",
-     "len": 4758,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.453,
-     "phrase_prob": 0.3887,
-     "patterns": [
-      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
-     ]
-    },
-    {
-     "issue": "fx015.pdf",
-     "len": 4022,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 2.179,
-     "phrase_prob": 0.8984,
-     "patterns": [
-      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
-     ]
-    },
-    {
-     "issue": "fx013.pdf",
-     "len": 4438,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.413,
-     "phrase_prob": 0.3981,
-     "patterns": [
-      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
-     ]
-    },
-    {
-     "issue": "fx013.pdf",
-     "len": 3739,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.321,
-     "phrase_prob": 0.4204,
-     "patterns": [
-      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
-     ]
-    },
-    {
-     "issue": "fx016.pdf",
-     "len": 4094,
-     "matches": 2,
-     "distinct": 2,
-     "evidence": -0.168,
-     "phrase_prob": 0.458,
-     "patterns": [
-      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что",
-      "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)"
-     ]
-    },
-    {
-     "issue": "fx016.pdf",
-     "len": 4709,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.447,
-     "phrase_prob": 0.3901,
-     "patterns": [
-      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
-     ]
-    },
-    {
-     "issue": "fx016.pdf",
-     "len": 3628,
-     "matches": 2,
-     "distinct": 2,
-     "evidence": 2.639,
-     "phrase_prob": 0.9333,
-     "patterns": [
-      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что",
-      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
-     ]
-    }
-   ]
-  },
-  {
    "author": "Тимур Ошеров",
    "window": "2026-H1",
    "year": 2026,
@@ -3156,71 +1581,28 @@
    ]
   },
   {
-   "author": "Владимир Березин",
-   "window": "2026-H1",
-   "year": 2026,
-   "window_index": 1,
-   "window_start": 1,
-   "score": 0.4605,
-   "score_pct": 46.0,
-   "evidence": -0.158,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 5158,
-   "total_texts": 7,
-   "total_chars": 17892,
-   "phrases": [
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      82
-     ],
-     "issues": [
-      "fx025.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx025.pdf",
-     "len": 5158,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.481,
-     "phrase_prob": 0.6179,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Вертер де Гёте",
+   "author": "Сергей Карелов",
    "window": "2026-H2",
    "year": 2026,
    "window_index": 2,
    "window_start": 7,
-   "score": 0.4594,
-   "score_pct": 45.9,
-   "evidence": -0.163,
+   "score": 0.4493,
+   "score_pct": 44.9,
+   "evidence": -0.203,
    "matches": 1,
    "distinct_phrases": 1,
    "matched_texts": 1,
-   "matched_chars": 1268,
-   "total_texts": 16,
-   "total_chars": 20307,
+   "matched_chars": 948,
+   "total_texts": 7,
+   "total_chars": 3571,
    "phrases": [
     {
-     "pattern": "нельзя\\s+не\\s+упомянуть",
-     "weight": 70,
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
      "super": false,
      "count": 1,
      "pages": [
-      56
+      43
      ],
      "issues": [
       "fx032.pdf"
@@ -3230,56 +1612,13 @@
    "texts": [
     {
      "issue": "fx032.pdf",
-     "len": 1268,
+     "len": 948,
      "matches": 1,
      "distinct": 1,
-     "evidence": 0.538,
-     "phrase_prob": 0.6314,
+     "evidence": -0.039,
+     "phrase_prob": 0.4902,
      "patterns": [
-      "нельзя\\s+не\\s+упомянуть"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Владимир Бабков",
-   "window": "2025-H2",
-   "year": 2025,
-   "window_index": 2,
-   "window_start": 7,
-   "score": 0.4553,
-   "score_pct": 45.5,
-   "evidence": -0.179,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 3479,
-   "total_texts": 11,
-   "total_chars": 28002,
-   "phrases": [
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      69
-     ],
-     "issues": [
-      "fx021.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx021.pdf",
-     "len": 3479,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.696,
-     "phrase_prob": 0.6673,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
      ]
     }
    ]
@@ -3323,115 +1662,6 @@
      "phrase_prob": 0.6334,
      "patterns": [
       "это\\s+уже\\s+(?:совсем|совершенно|принципиально)\\s+(?:другая\\s+история|другой\\s+уровень)"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Наталия Осояну",
-   "window": "2026-H2",
-   "year": 2026,
-   "window_index": 2,
-   "window_start": 7,
-   "score": 0.427,
-   "score_pct": 42.7,
-   "evidence": -0.294,
-   "matches": 2,
-   "distinct_phrases": 2,
-   "matched_texts": 2,
-   "matched_chars": 3210,
-   "total_texts": 14,
-   "total_chars": 41693,
-   "phrases": [
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      64
-     ],
-     "issues": [
-      "fx033.pdf"
-     ]
-    },
-    {
-     "pattern": "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)",
-     "weight": 55,
-     "super": false,
-     "count": 1,
-     "pages": [
-      63
-     ],
-     "issues": [
-      "fx033.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx033.pdf",
-     "len": 1524,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.161,
-     "phrase_prob": 0.4599,
-     "patterns": [
-      "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)"
-     ]
-    },
-    {
-     "issue": "fx033.pdf",
-     "len": 1686,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.993,
-     "phrase_prob": 0.7297,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Жанна Пояркова",
-   "window": "2026-H1",
-   "year": 2026,
-   "window_index": 1,
-   "window_start": 1,
-   "score": 0.4241,
-   "score_pct": 42.4,
-   "evidence": -0.306,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 3472,
-   "total_texts": 11,
-   "total_chars": 20906,
-   "phrases": [
-    {
-     "pattern": "(?:давайте\\s+)?разберемся(?:(?:\\s+вместе|\\s+в\\s+этом\\s+подробнее)|\\b)",
-     "weight": 75,
-     "super": false,
-     "count": 1,
-     "pages": [
-      81
-     ],
-     "issues": [
-      "fx030.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx030.pdf",
-     "len": 3472,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.409,
-     "phrase_prob": 0.601,
-     "patterns": [
-      "(?:давайте\\s+)?разберемся(?:(?:\\s+вместе|\\s+в\\s+этом\\s+подробнее)|\\b)"
      ]
     }
    ]
@@ -3523,153 +1753,44 @@
    ]
   },
   {
-   "author": "Марина Аницкая",
-   "window": "2026-H1",
-   "year": 2026,
-   "window_index": 1,
-   "window_start": 1,
-   "score": 0.4079,
-   "score_pct": 40.8,
-   "evidence": -0.372,
+   "author": "Алексей Пак",
+   "window": "2025-H2",
+   "year": 2025,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 0.3959,
+   "score_pct": 39.6,
+   "evidence": -0.422,
    "matches": 1,
    "distinct_phrases": 1,
    "matched_texts": 1,
-   "matched_chars": 4255,
-   "total_texts": 11,
-   "total_chars": 32400,
-   "phrases": [
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      39
-     ],
-     "issues": [
-      "fx030.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx030.pdf",
-     "len": 4255,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.591,
-     "phrase_prob": 0.6435,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Роман Демидов",
-   "window": "2024-H2",
-   "year": 2024,
-   "window_index": 2,
-   "window_start": 7,
-   "score": 0.4038,
-   "score_pct": 40.4,
-   "evidence": -0.39,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 1230,
-   "total_texts": 5,
-   "total_chars": 12772,
-   "phrases": [
-    {
-     "pattern": "в\\s+современном\\s+мире",
-     "weight": 60,
-     "super": false,
-     "count": 1,
-     "pages": [
-      78
-     ],
-     "issues": [
-      "fx009.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx009.pdf",
-     "len": 1230,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.104,
-     "phrase_prob": 0.5261,
-     "patterns": [
-      "в\\s+современном\\s+мире"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Денис Лукьянов",
-   "window": "2026-H2",
-   "year": 2026,
-   "window_index": 2,
-   "window_start": 7,
-   "score": 0.3898,
-   "score_pct": 39.0,
-   "evidence": -0.448,
-   "matches": 2,
-   "distinct_phrases": 2,
-   "matched_texts": 2,
-   "matched_chars": 6569,
+   "matched_chars": 460,
    "total_texts": 14,
-   "total_chars": 30380,
+   "total_chars": 12964,
    "phrases": [
     {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
      "super": false,
      "count": 1,
      "pages": [
-      46
+      96
      ],
      "issues": [
-      "fx035.pdf"
-     ]
-    },
-    {
-     "pattern": "в\\s+современном\\s+мире",
-     "weight": 60,
-     "super": false,
-     "count": 1,
-     "pages": [
-      36
-     ],
-     "issues": [
-      "fx034.pdf"
+      "fx024.pdf"
      ]
     }
    ],
    "texts": [
     {
-     "issue": "fx035.pdf",
-     "len": 2694,
+     "issue": "fx024.pdf",
+     "len": 460,
      "matches": 1,
      "distinct": 1,
-     "evidence": 0.815,
-     "phrase_prob": 0.6933,
+     "evidence": 0.077,
+     "phrase_prob": 0.5193,
      "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    },
-    {
-     "issue": "fx034.pdf",
-     "len": 3875,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.34,
-     "phrase_prob": 0.4158,
-     "patterns": [
-      "в\\s+современном\\s+мире"
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
      ]
     }
    ]
@@ -3741,44 +1862,332 @@
    ]
   },
   {
-   "author": "Владимир Березин",
+   "author": "Василий Владимирский",
    "window": "2026-H2",
    "year": 2026,
    "window_index": 2,
    "window_start": 7,
-   "score": 0.3593,
-   "score_pct": 35.9,
-   "evidence": -0.578,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 5756,
-   "total_texts": 4,
-   "total_chars": 20460,
+   "score": 0.3719,
+   "score_pct": 37.2,
+   "evidence": -0.524,
+   "matches": 3,
+   "distinct_phrases": 2,
+   "matched_texts": 3,
+   "matched_chars": 14545,
+   "total_texts": 39,
+   "total_chars": 66299,
    "phrases": [
     {
-     "pattern": "(?:давайте\\s+)?разберемся(?:(?:\\s+вместе|\\s+в\\s+этом\\s+подробнее)|\\b)",
-     "weight": 75,
+     "pattern": "(?:и|а)\\s+вот\\s+(?:тут|здесь)\\s+начинается\\s+самое\\s+интересное",
+     "weight": 95,
      "super": false,
      "count": 1,
      "pages": [
-      49
+      86
      ],
      "issues": [
-      "fx032.pdf"
+      "fx035.pdf"
+     ]
+    },
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 2,
+     "pages": [
+      24,
+      129
+     ],
+     "issues": [
+      "fx031.pdf",
+      "fx035.pdf"
      ]
     }
    ],
    "texts": [
     {
-     "issue": "fx032.pdf",
-     "len": 5756,
+     "issue": "fx031.pdf",
+     "len": 2613,
      "matches": 1,
      "distinct": 1,
-     "evidence": 0.126,
-     "phrase_prob": 0.5315,
+     "evidence": -0.357,
+     "phrase_prob": 0.4117,
      "patterns": [
-      "(?:давайте\\s+)?разберемся(?:(?:\\s+вместе|\\s+в\\s+этом\\s+подробнее)|\\b)"
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    },
+    {
+     "issue": "fx035.pdf",
+     "len": 9386,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 1.641,
+     "phrase_prob": 0.8377,
+     "patterns": [
+      "(?:и|а)\\s+вот\\s+(?:тут|здесь)\\s+начинается\\s+самое\\s+интересное"
+     ]
+    },
+    {
+     "issue": "fx035.pdf",
+     "len": 2546,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.346,
+     "phrase_prob": 0.4144,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "(без автора)",
+   "window": "2026-H2",
+   "year": 2026,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 0.3596,
+   "score_pct": 36.0,
+   "evidence": -0.577,
+   "matches": 3,
+   "distinct_phrases": 2,
+   "matched_texts": 3,
+   "matched_chars": 3859,
+   "total_texts": 963,
+   "total_chars": 397271,
+   "phrases": [
+    {
+     "pattern": "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
+     "weight": 95,
+     "super": false,
+     "count": 1,
+     "pages": [
+      132
+     ],
+     "issues": [
+      "fx035.pdf"
+     ]
+    },
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 2,
+     "pages": [
+      43,
+      100
+     ],
+     "issues": [
+      "fx032.pdf",
+      "fx035.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx035.pdf",
+     "len": 588,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 0.045,
+     "phrase_prob": 0.5113,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    },
+    {
+     "issue": "fx035.pdf",
+     "len": 2616,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 2.386,
+     "phrase_prob": 0.9158,
+     "patterns": [
+      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
+     ]
+    },
+    {
+     "issue": "fx032.pdf",
+     "len": 655,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 0.029,
+     "phrase_prob": 0.5073,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "Николай Караев",
+   "window": "2024-H2",
+   "year": 2024,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 0.3593,
+   "score_pct": 35.9,
+   "evidence": -0.578,
+   "matches": 8,
+   "distinct_phrases": 6,
+   "matched_texts": 7,
+   "matched_chars": 20288,
+   "total_texts": 182,
+   "total_chars": 316148,
+   "phrases": [
+    {
+     "pattern": "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
+     "weight": 95,
+     "super": false,
+     "count": 1,
+     "pages": [
+      87
+     ],
+     "issues": [
+      "fx012.pdf"
+     ]
+    },
+    {
+     "pattern": "(?:здесь\\s+)?есть\\s+один\\s+(?:важный\\s+)?(?:момент|нюанс)",
+     "weight": 80,
+     "super": false,
+     "count": 1,
+     "pages": [
+      91
+     ],
+     "issues": [
+      "fx009.pdf"
+     ]
+    },
+    {
+     "pattern": "(?:если\\s+(?:посмотреть|копнуть)\\s+глубже|на\\s+более\\s+глубоком\\s+уровне)",
+     "weight": 70,
+     "super": false,
+     "count": 1,
+     "pages": [
+      102
+     ],
+     "issues": [
+      "fx008.pdf"
+     ]
+    },
+    {
+     "pattern": "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)",
+     "weight": 55,
+     "super": false,
+     "count": 2,
+     "pages": [
+      18,
+      33
+     ],
+     "issues": [
+      "fx007.pdf",
+      "fx009.pdf"
+     ]
+    },
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 2,
+     "pages": [
+      48,
+      133
+     ],
+     "issues": [
+      "fx008.pdf"
+     ]
+    },
+    {
+     "pattern": "(?:на\\s+(?:фундаментальном|концептуальном)\\s+уровне|в\\s+широком\\s+смысле\\s+слова)",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      18
+     ],
+     "issues": [
+      "fx009.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx007.pdf",
+     "len": 823,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.011,
+     "phrase_prob": 0.4974,
+     "patterns": [
+      "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)"
+     ]
+    },
+    {
+     "issue": "fx009.pdf",
+     "len": 2354,
+     "matches": 2,
+     "distinct": 2,
+     "evidence": -0.113,
+     "phrase_prob": 0.4718,
+     "patterns": [
+      "(?:на\\s+(?:фундаментальном|концептуальном)\\s+уровне|в\\s+широком\\s+смысле\\s+слова)",
+      "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)"
+     ]
+    },
+    {
+     "issue": "fx009.pdf",
+     "len": 3687,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 0.667,
+     "phrase_prob": 0.6608,
+     "patterns": [
+      "(?:здесь\\s+)?есть\\s+один\\s+(?:важный\\s+)?(?:момент|нюанс)"
+     ]
+    },
+    {
+     "issue": "fx012.pdf",
+     "len": 1561,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 2.576,
+     "phrase_prob": 0.9293,
+     "patterns": [
+      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
+     ]
+    },
+    {
+     "issue": "fx008.pdf",
+     "len": 6790,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.878,
+     "phrase_prob": 0.2936,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    },
+    {
+     "issue": "fx008.pdf",
+     "len": 3795,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 0.113,
+     "phrase_prob": 0.5282,
+     "patterns": [
+      "(?:если\\s+(?:посмотреть|копнуть)\\s+глубже|на\\s+более\\s+глубоком\\s+уровне)"
+     ]
+    },
+    {
+     "issue": "fx008.pdf",
+     "len": 1278,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.111,
+     "phrase_prob": 0.4724,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
      ]
     }
    ]
@@ -3870,6 +2279,188 @@
    ]
   },
   {
+   "author": "Алексей Севериан",
+   "window": "2025-H1",
+   "year": 2025,
+   "window_index": 1,
+   "window_start": 1,
+   "score": 0.3291,
+   "score_pct": 32.9,
+   "evidence": -0.712,
+   "matches": 12,
+   "distinct_phrases": 3,
+   "matched_texts": 10,
+   "matched_chars": 41866,
+   "total_texts": 51,
+   "total_chars": 198493,
+   "phrases": [
+    {
+     "pattern": "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
+     "weight": 95,
+     "super": false,
+     "count": 2,
+     "pages": [
+      83,
+      118
+     ],
+     "issues": [
+      "fx015.pdf",
+      "fx016.pdf"
+     ]
+    },
+    {
+     "pattern": "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что",
+     "weight": 60,
+     "super": false,
+     "count": 8,
+     "pages": [
+      52,
+      53,
+      53,
+      70,
+      86,
+      92,
+      108,
+      117
+     ],
+     "issues": [
+      "fx013.pdf",
+      "fx014.pdf",
+      "fx015.pdf",
+      "fx016.pdf"
+     ]
+    },
+    {
+     "pattern": "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)",
+     "weight": 55,
+     "super": false,
+     "count": 2,
+     "pages": [
+      53,
+      69
+     ],
+     "issues": [
+      "fx014.pdf",
+      "fx016.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx014.pdf",
+     "len": 4502,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.626,
+     "phrase_prob": 0.3484,
+     "patterns": [
+      "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)"
+     ]
+    },
+    {
+     "issue": "fx014.pdf",
+     "len": 3863,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.338,
+     "phrase_prob": 0.4162,
+     "patterns": [
+      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
+     ]
+    },
+    {
+     "issue": "fx014.pdf",
+     "len": 4113,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.372,
+     "phrase_prob": 0.4081,
+     "patterns": [
+      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
+     ]
+    },
+    {
+     "issue": "fx015.pdf",
+     "len": 4758,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.453,
+     "phrase_prob": 0.3887,
+     "patterns": [
+      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
+     ]
+    },
+    {
+     "issue": "fx015.pdf",
+     "len": 4022,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 2.179,
+     "phrase_prob": 0.8984,
+     "patterns": [
+      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
+     ]
+    },
+    {
+     "issue": "fx013.pdf",
+     "len": 4438,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.413,
+     "phrase_prob": 0.3981,
+     "patterns": [
+      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
+     ]
+    },
+    {
+     "issue": "fx013.pdf",
+     "len": 3739,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.321,
+     "phrase_prob": 0.4204,
+     "patterns": [
+      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
+     ]
+    },
+    {
+     "issue": "fx016.pdf",
+     "len": 4094,
+     "matches": 2,
+     "distinct": 2,
+     "evidence": -0.168,
+     "phrase_prob": 0.458,
+     "patterns": [
+      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что",
+      "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)"
+     ]
+    },
+    {
+     "issue": "fx016.pdf",
+     "len": 4709,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.447,
+     "phrase_prob": 0.3901,
+     "patterns": [
+      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
+     ]
+    },
+    {
+     "issue": "fx016.pdf",
+     "len": 3628,
+     "matches": 2,
+     "distinct": 2,
+     "evidence": 2.639,
+     "phrase_prob": 0.9333,
+     "patterns": [
+      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что",
+      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
+     ]
+    }
+   ]
+  },
+  {
    "author": "Даша Кельн",
    "window": "2026-H2",
    "year": 2026,
@@ -3908,6 +2499,50 @@
      "phrase_prob": 0.4727,
      "patterns": [
       "и\\s+это\\s+невероятно"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "НО",
+   "window": "2024-H1",
+   "year": 2024,
+   "window_index": 1,
+   "window_start": 1,
+   "score": 0.3111,
+   "score_pct": 31.1,
+   "evidence": -0.795,
+   "matches": 1,
+   "distinct_phrases": 1,
+   "matched_texts": 1,
+   "matched_chars": 5977,
+   "total_texts": 27,
+   "total_chars": 45426,
+   "phrases": [
+    {
+     "pattern": "(?:и\\s+)?(?:тут|здесь)\\s+возникает\\s+(?:закономерный\\s+|вполне\\s+естественный\\s+)?вопрос",
+     "weight": 80,
+     "super": false,
+     "count": 1,
+     "pages": [
+      71
+     ],
+     "issues": [
+      "fx005.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx005.pdf",
+     "len": 5977,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 0.39,
+     "phrase_prob": 0.5963,
+     "patterns": [
+      "(?:и\\s+)?(?:тут|здесь)\\s+возникает\\s+(?:закономерный\\s+|вполне\\s+естественный\\s+)?вопрос",
+      "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)"
      ]
     }
    ]
@@ -3956,113 +2591,44 @@
    ]
   },
   {
-   "author": "(без автора)",
-   "window": "2026-H1",
-   "year": 2026,
+   "author": "Сергей Карелов",
+   "window": "2025-H1",
+   "year": 2025,
    "window_index": 1,
    "window_start": 1,
-   "score": 0.27,
-   "score_pct": 27.0,
-   "evidence": -0.995,
-   "matches": 4,
-   "distinct_phrases": 4,
-   "matched_texts": 4,
-   "matched_chars": 7396,
-   "total_texts": 801,
-   "total_chars": 298697,
+   "score": 0.2891,
+   "score_pct": 28.9,
+   "evidence": -0.9,
+   "matches": 1,
+   "distinct_phrases": 1,
+   "matched_texts": 1,
+   "matched_chars": 4175,
+   "total_texts": 6,
+   "total_chars": 7415,
    "phrases": [
     {
-     "pattern": "это\\s+уже\\s+не\\s+просто\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      45
-     ],
-     "issues": [
-      "fx030.pdf"
-     ]
-    },
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      74
-     ],
-     "issues": [
-      "fx027.pdf"
-     ]
-    },
-    {
-     "pattern": "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что",
-     "weight": 60,
-     "super": false,
-     "count": 1,
-     "pages": [
-      118
-     ],
-     "issues": [
-      "fx027.pdf"
-     ]
-    },
-    {
-     "pattern": "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)",
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
      "weight": 55,
      "super": false,
      "count": 1,
      "pages": [
-      107
+      41
      ],
      "issues": [
-      "fx028.pdf"
+      "fx015.pdf"
      ]
     }
    ],
    "texts": [
     {
-     "issue": "fx030.pdf",
-     "len": 443,
+     "issue": "fx015.pdf",
+     "len": 4175,
      "matches": 1,
      "distinct": 1,
-     "evidence": 1.267,
-     "phrase_prob": 0.7802,
+     "evidence": -0.585,
+     "phrase_prob": 0.3579,
      "patterns": [
-      "это\\s+уже\\s+не\\s+просто\\s+"
-     ]
-    },
-    {
-     "issue": "fx028.pdf",
-     "len": 2806,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.388,
-     "phrase_prob": 0.4042,
-     "patterns": [
-      "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)"
-     ]
-    },
-    {
-     "issue": "fx027.pdf",
-     "len": 1062,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 1.121,
-     "phrase_prob": 0.7542,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    },
-    {
-     "issue": "fx027.pdf",
-     "len": 3085,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.227,
-     "phrase_prob": 0.4436,
-     "patterns": [
-      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
      ]
     }
    ]
@@ -4154,6 +2720,49 @@
    ]
   },
   {
+   "author": "СК",
+   "window": "2024-H1",
+   "year": 2024,
+   "window_index": 1,
+   "window_start": 1,
+   "score": 0.2604,
+   "score_pct": 26.0,
+   "evidence": -1.044,
+   "matches": 1,
+   "distinct_phrases": 1,
+   "matched_texts": 1,
+   "matched_chars": 2497,
+   "total_texts": 14,
+   "total_chars": 20528,
+   "phrases": [
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      49
+     ],
+     "issues": [
+      "fx001.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx001.pdf",
+     "len": 2497,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.338,
+     "phrase_prob": 0.4163,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    }
+   ]
+  },
+  {
    "author": "Василий Владимирский",
    "window": "2025-H2",
    "year": 2025,
@@ -4197,55 +2806,28 @@
    ]
   },
   {
-   "author": "Наталия Осояну",
+   "author": "Инар Искендирова",
    "window": "2024-H2",
    "year": 2024,
    "window_index": 2,
    "window_start": 7,
-   "score": 0.2344,
-   "score_pct": 23.4,
-   "evidence": -1.183,
-   "matches": 5,
-   "distinct_phrases": 3,
-   "matched_texts": 3,
-   "matched_chars": 14254,
-   "total_texts": 28,
-   "total_chars": 68034,
+   "score": 0.2538,
+   "score_pct": 25.4,
+   "evidence": -1.078,
+   "matches": 1,
+   "distinct_phrases": 1,
+   "matched_texts": 1,
+   "matched_chars": 1185,
+   "total_texts": 29,
+   "total_chars": 33679,
    "phrases": [
     {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      81
-     ],
-     "issues": [
-      "fx012.pdf"
-     ]
-    },
-    {
-     "pattern": "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что",
-     "weight": 60,
-     "super": false,
-     "count": 3,
-     "pages": [
-      34,
-      35,
-      70
-     ],
-     "issues": [
-      "fx008.pdf",
-      "fx009.pdf"
-     ]
-    },
-    {
-     "pattern": "(?:стоит|необходимо)\\s+сделать\\s+оговорку",
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
      "weight": 55,
      "super": false,
      "count": 1,
      "pages": [
-      69
+      123
      ],
      "issues": [
       "fx009.pdf"
@@ -4255,36 +2837,99 @@
    "texts": [
     {
      "issue": "fx009.pdf",
-     "len": 6900,
-     "matches": 2,
-     "distinct": 2,
-     "evidence": -0.483,
-     "phrase_prob": 0.3816,
-     "patterns": [
-      "(?:стоит|необходимо)\\s+сделать\\s+оговорку",
-      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
-     ]
-    },
-    {
-     "issue": "fx012.pdf",
-     "len": 2656,
+     "len": 1185,
      "matches": 1,
      "distinct": 1,
-     "evidence": 0.822,
-     "phrase_prob": 0.6946,
+     "evidence": -0.091,
+     "phrase_prob": 0.4773,
      "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "author": "RocketMan",
+   "window": "2025-H1",
+   "year": 2025,
+   "window_index": 1,
+   "window_start": 1,
+   "score": 0.2373,
+   "score_pct": 23.7,
+   "evidence": -1.168,
+   "matches": 1,
+   "distinct_phrases": 1,
+   "matched_texts": 1,
+   "matched_chars": 4064,
+   "total_texts": 9,
+   "total_chars": 16357,
+   "phrases": [
     {
-     "issue": "fx008.pdf",
-     "len": 4698,
-     "matches": 2,
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      84
+     ],
+     "issues": [
+      "fx017.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx017.pdf",
+     "len": 4064,
+     "matches": 1,
      "distinct": 1,
-     "evidence": -0.04,
-     "phrase_prob": 0.49,
+     "evidence": -0.57,
+     "phrase_prob": 0.3612,
      "patterns": [
-      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "Анастасия Шевченко",
+   "window": "2026-H1",
+   "year": 2026,
+   "window_index": 1,
+   "window_start": 1,
+   "score": 0.2354,
+   "score_pct": 23.5,
+   "evidence": -1.178,
+   "matches": 1,
+   "distinct_phrases": 1,
+   "matched_texts": 1,
+   "matched_chars": 3416,
+   "total_texts": 8,
+   "total_chars": 20177,
+   "phrases": [
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      55
+     ],
+     "issues": [
+      "fx027.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx027.pdf",
+     "len": 3416,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.48,
+     "phrase_prob": 0.3822,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
      ]
     }
    ]
@@ -4376,6 +3021,49 @@
    ]
   },
   {
+   "author": "RocketMan",
+   "window": "2026-H2",
+   "year": 2026,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 0.2318,
+   "score_pct": 23.2,
+   "evidence": -1.198,
+   "matches": 1,
+   "distinct_phrases": 1,
+   "matched_texts": 1,
+   "matched_chars": 2948,
+   "total_texts": 13,
+   "total_chars": 23981,
+   "phrases": [
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      29
+     ],
+     "issues": [
+      "fx034.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx034.pdf",
+     "len": 2948,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.41,
+     "phrase_prob": 0.3988,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    }
+   ]
+  },
+  {
    "author": "Марина Аницкая",
    "window": "2025-H2",
    "year": 2025,
@@ -4419,133 +3107,44 @@
    ]
   },
   {
-   "author": "НК",
-   "window": "2024-H1",
-   "year": 2024,
-   "window_index": 1,
-   "window_start": 1,
-   "score": 0.2221,
-   "score_pct": 22.2,
-   "evidence": -1.254,
-   "matches": 2,
-   "distinct_phrases": 2,
-   "matched_texts": 2,
-   "matched_chars": 3843,
-   "total_texts": 162,
-   "total_chars": 211715,
-   "phrases": [
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      102
-     ],
-     "issues": [
-      "fx004.pdf"
-     ]
-    },
-    {
-     "pattern": "(?:здесь\\s+)?есть\\s+один\\s+(?:важный\\s+)?(?:момент|нюанс)",
-     "weight": 65,
-     "super": false,
-     "count": 1,
-     "pages": [
-      100
-     ],
-     "issues": [
-      "fx001.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx004.pdf",
-     "len": 3292,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.723,
-     "phrase_prob": 0.6733,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    },
-    {
-     "issue": "fx001.pdf",
-     "len": 551,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.473,
-     "phrase_prob": 0.6161,
-     "patterns": [
-      "(?:здесь\\s+)?есть\\s+один\\s+(?:важный\\s+)?(?:момент|нюанс)"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Василий Владимирский",
-   "window": "2024-H2",
-   "year": 2024,
+   "author": "Денис Лукьянов",
+   "window": "2026-H2",
+   "year": 2026,
    "window_index": 2,
    "window_start": 7,
-   "score": 0.219,
-   "score_pct": 21.9,
-   "evidence": -1.272,
-   "matches": 2,
-   "distinct_phrases": 2,
-   "matched_texts": 2,
-   "matched_chars": 3849,
-   "total_texts": 99,
-   "total_chars": 128366,
+   "score": 0.2152,
+   "score_pct": 21.5,
+   "evidence": -1.294,
+   "matches": 1,
+   "distinct_phrases": 1,
+   "matched_texts": 1,
+   "matched_chars": 2694,
+   "total_texts": 14,
+   "total_chars": 30380,
    "phrases": [
     {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 1,
-     "pages": [
-      62
-     ],
-     "issues": [
-      "fx011.pdf"
-     ]
-    },
-    {
-     "pattern": "уже\\s+(?:само|сама|сами)\\s+по\\s+себе",
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
      "weight": 55,
      "super": false,
      "count": 1,
      "pages": [
-      58
+      46
      ],
      "issues": [
-      "fx009.pdf"
+      "fx035.pdf"
      ]
     }
    ],
    "texts": [
     {
-     "issue": "fx009.pdf",
-     "len": 1133,
+     "issue": "fx035.pdf",
+     "len": 2694,
      "matches": 1,
      "distinct": 1,
-     "evidence": -0.08,
-     "phrase_prob": 0.4801,
+     "evidence": -0.37,
+     "phrase_prob": 0.4085,
      "patterns": [
-      "уже\\s+(?:само|сама|сами)\\s+по\\s+себе"
-     ]
-    },
-    {
-     "issue": "fx011.pdf",
-     "len": 2716,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.812,
-     "phrase_prob": 0.6925,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
      ]
     }
    ]
@@ -4589,6 +3188,92 @@
      "phrase_prob": 0.4666,
      "patterns": [
       "(?:это\\s+)?уже\\s+(?:совсем|совершенно|далеко|никак)\\s+не\\s+"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "Владимир Березин",
+   "window": "2026-H1",
+   "year": 2026,
+   "window_index": 1,
+   "window_start": 1,
+   "score": 0.2068,
+   "score_pct": 20.7,
+   "evidence": -1.344,
+   "matches": 1,
+   "distinct_phrases": 1,
+   "matched_texts": 1,
+   "matched_chars": 5158,
+   "total_texts": 7,
+   "total_chars": 17892,
+   "phrases": [
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      82
+     ],
+     "issues": [
+      "fx025.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx025.pdf",
+     "len": 5158,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.705,
+     "phrase_prob": 0.3307,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "Владимир Бабков",
+   "window": "2025-H2",
+   "year": 2025,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 0.2034,
+   "score_pct": 20.3,
+   "evidence": -1.365,
+   "matches": 1,
+   "distinct_phrases": 1,
+   "matched_texts": 1,
+   "matched_chars": 3479,
+   "total_texts": 11,
+   "total_chars": 28002,
+   "phrases": [
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      69
+     ],
+     "issues": [
+      "fx021.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx021.pdf",
+     "len": 3479,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.489,
+     "phrase_prob": 0.38,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
      ]
     }
    ]
@@ -4680,6 +3365,72 @@
    ]
   },
   {
+   "author": "Наталия Осояну",
+   "window": "2026-H2",
+   "year": 2026,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 0.1855,
+   "score_pct": 18.5,
+   "evidence": -1.48,
+   "matches": 2,
+   "distinct_phrases": 2,
+   "matched_texts": 2,
+   "matched_chars": 3210,
+   "total_texts": 14,
+   "total_chars": 41693,
+   "phrases": [
+    {
+     "pattern": "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      63
+     ],
+     "issues": [
+      "fx033.pdf"
+     ]
+    },
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      64
+     ],
+     "issues": [
+      "fx033.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx033.pdf",
+     "len": 1524,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.161,
+     "phrase_prob": 0.4599,
+     "patterns": [
+      "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)"
+     ]
+    },
+    {
+     "issue": "fx033.pdf",
+     "len": 1686,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.193,
+     "phrase_prob": 0.452,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    }
+   ]
+  },
+  {
    "author": "Павел Сидоров",
    "window": "2026-H2",
    "year": 2026,
@@ -4736,44 +3487,110 @@
    ]
   },
   {
-   "author": "Алексей Севериан",
-   "window": "2024-H1",
-   "year": 2024,
+   "author": "Марина Аницкая",
+   "window": "2026-H1",
+   "year": 2026,
    "window_index": 1,
    "window_start": 1,
-   "score": 0.1604,
-   "score_pct": 16.0,
-   "evidence": -1.655,
+   "score": 0.1739,
+   "score_pct": 17.4,
+   "evidence": -1.558,
    "matches": 1,
    "distinct_phrases": 1,
    "matched_texts": 1,
-   "matched_chars": 5660,
-   "total_texts": 17,
-   "total_chars": 39993,
+   "matched_chars": 4255,
+   "total_texts": 11,
+   "total_chars": 32400,
    "phrases": [
     {
-     "pattern": "об\\s+этом\\s+(?:поговорим\\s+чуть\\s+позже|чуть\\s+позже|стоит\\s+поговорить\\s+отдельно)",
-     "weight": 60,
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
      "super": false,
      "count": 1,
      "pages": [
-      31
+      39
      ],
      "issues": [
-      "fx006.pdf"
+      "fx030.pdf"
      ]
     }
    ],
    "texts": [
     {
-     "issue": "fx006.pdf",
-     "len": 5660,
+     "issue": "fx030.pdf",
+     "len": 4255,
      "matches": 1,
      "distinct": 1,
-     "evidence": -0.557,
-     "phrase_prob": 0.3643,
+     "evidence": -0.595,
+     "phrase_prob": 0.3555,
      "patterns": [
-      "об\\s+этом\\s+(?:поговорим\\s+чуть\\s+позже|чуть\\s+позже|стоит\\s+поговорить\\s+отдельно)"
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "НК",
+   "window": "2024-H1",
+   "year": 2024,
+   "window_index": 1,
+   "window_start": 1,
+   "score": 0.1582,
+   "score_pct": 15.8,
+   "evidence": -1.672,
+   "matches": 2,
+   "distinct_phrases": 2,
+   "matched_texts": 2,
+   "matched_chars": 3843,
+   "total_texts": 162,
+   "total_chars": 211715,
+   "phrases": [
+    {
+     "pattern": "(?:здесь\\s+)?есть\\s+один\\s+(?:важный\\s+)?(?:момент|нюанс)",
+     "weight": 80,
+     "super": false,
+     "count": 1,
+     "pages": [
+      100
+     ],
+     "issues": [
+      "fx001.pdf"
+     ]
+    },
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      102
+     ],
+     "issues": [
+      "fx004.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx004.pdf",
+     "len": 3292,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.462,
+     "phrase_prob": 0.3864,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    },
+    {
+     "issue": "fx001.pdf",
+     "len": 551,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 1.24,
+     "phrase_prob": 0.7756,
+     "patterns": [
+      "(?:здесь\\s+)?есть\\s+один\\s+(?:важный\\s+)?(?:момент|нюанс)"
      ]
     }
    ]
@@ -4822,50 +3639,6 @@
    ]
   },
   {
-   "author": "НО",
-   "window": "2024-H1",
-   "year": 2024,
-   "window_index": 1,
-   "window_start": 1,
-   "score": 0.1448,
-   "score_pct": 14.5,
-   "evidence": -1.776,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 5977,
-   "total_texts": 27,
-   "total_chars": 45426,
-   "phrases": [
-    {
-     "pattern": "(?:и\\s+)?(?:тут|здесь)\\s+возникает\\s+(?:закономерный\\s+|вполне\\s+естественный\\s+)?вопрос",
-     "weight": 60,
-     "super": false,
-     "count": 1,
-     "pages": [
-      71
-     ],
-     "issues": [
-      "fx005.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx005.pdf",
-     "len": 5977,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.591,
-     "phrase_prob": 0.3565,
-     "patterns": [
-      "(?:и\\s+)?(?:тут|здесь)\\s+возникает\\s+(?:закономерный\\s+|вполне\\s+естественный\\s+)?вопрос",
-      "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)"
-     ]
-    }
-   ]
-  },
-  {
    "author": "RocketMan",
    "window": "2024-H2",
    "year": 2024,
@@ -4904,6 +3677,164 @@
      "phrase_prob": 0.2504,
      "patterns": [
       "с\\s+одной\\s+стороны,?\\s+[^.!?\\n]{1,100},?\\s+с\\s+другой\\s+стороны"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "Алексей Севериан",
+   "window": "2026-H2",
+   "year": 2026,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 0.1427,
+   "score_pct": 14.3,
+   "evidence": -1.793,
+   "matches": 4,
+   "distinct_phrases": 2,
+   "matched_texts": 4,
+   "matched_chars": 18782,
+   "total_texts": 33,
+   "total_chars": 129853,
+   "phrases": [
+    {
+     "pattern": "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
+     "weight": 95,
+     "super": false,
+     "count": 1,
+     "pages": [
+      33
+     ],
+     "issues": [
+      "fx032.pdf"
+     ]
+    },
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 3,
+     "pages": [
+      42,
+      86,
+      129
+     ],
+     "issues": [
+      "fx031.pdf",
+      "fx032.pdf",
+      "fx034.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx031.pdf",
+     "len": 2764,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.381,
+     "phrase_prob": 0.4058,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    },
+    {
+     "issue": "fx032.pdf",
+     "len": 3688,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 2.225,
+     "phrase_prob": 0.9025,
+     "patterns": [
+      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
+     ]
+    },
+    {
+     "issue": "fx032.pdf",
+     "len": 7021,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.9,
+     "phrase_prob": 0.2891,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    },
+    {
+     "issue": "fx034.pdf",
+     "len": 5309,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.722,
+     "phrase_prob": 0.3269,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "Василий Владимирский",
+   "window": "2026-H1",
+   "year": 2026,
+   "window_index": 1,
+   "window_start": 1,
+   "score": 0.1347,
+   "score_pct": 13.5,
+   "evidence": -1.86,
+   "matches": 2,
+   "distinct_phrases": 2,
+   "matched_texts": 2,
+   "matched_chars": 10341,
+   "total_texts": 58,
+   "total_chars": 95072,
+   "phrases": [
+    {
+     "pattern": "(?:вот\\s+)?(?:тут|здесь)-то\\s+и\\s+начинается",
+     "weight": 80,
+     "super": false,
+     "count": 1,
+     "pages": [
+      59
+     ],
+     "issues": [
+      "fx029.pdf"
+     ]
+    },
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      59
+     ],
+     "issues": [
+      "fx030.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx030.pdf",
+     "len": 8055,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.994,
+     "phrase_prob": 0.2702,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    },
+    {
+     "issue": "fx029.pdf",
+     "len": 2286,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 0.884,
+     "phrase_prob": 0.7076,
+     "patterns": [
+      "(?:вот\\s+)?(?:тут|здесь)-то\\s+и\\s+начинается"
      ]
     }
    ]
@@ -5038,6 +3969,263 @@
    ]
   },
   {
+   "author": "(без автора)",
+   "window": "2025-H1",
+   "year": 2025,
+   "window_index": 1,
+   "window_start": 1,
+   "score": 0.1022,
+   "score_pct": 10.2,
+   "evidence": -2.173,
+   "matches": 1,
+   "distinct_phrases": 1,
+   "matched_texts": 1,
+   "matched_chars": 971,
+   "total_texts": 680,
+   "total_chars": 186273,
+   "phrases": [
+    {
+     "pattern": "с\\s+одной\\s+стороны,?\\s+[^.!?\\n]{1,100},?\\s+с\\s+другой\\s+стороны",
+     "weight": 60,
+     "super": false,
+     "count": 1,
+     "pages": [
+      50
+     ],
+     "issues": [
+      "fx016.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx016.pdf",
+     "len": 971,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 0.161,
+     "phrase_prob": 0.5401,
+     "patterns": [
+      "с\\s+одной\\s+стороны,?\\s+[^.!?\\n]{1,100},?\\s+с\\s+другой\\s+стороны"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "(без автора)",
+   "window": "2026-H1",
+   "year": 2026,
+   "window_index": 1,
+   "window_start": 1,
+   "score": 0.1015,
+   "score_pct": 10.2,
+   "evidence": -2.18,
+   "matches": 4,
+   "distinct_phrases": 4,
+   "matched_texts": 4,
+   "matched_chars": 7396,
+   "total_texts": 801,
+   "total_chars": 298697,
+   "phrases": [
+    {
+     "pattern": "это\\s+уже\\s+не\\s+просто\\s+",
+     "weight": 80,
+     "super": false,
+     "count": 1,
+     "pages": [
+      45
+     ],
+     "issues": [
+      "fx030.pdf"
+     ]
+    },
+    {
+     "pattern": "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что",
+     "weight": 60,
+     "super": false,
+     "count": 1,
+     "pages": [
+      118
+     ],
+     "issues": [
+      "fx027.pdf"
+     ]
+    },
+    {
+     "pattern": "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      107
+     ],
+     "issues": [
+      "fx028.pdf"
+     ]
+    },
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      74
+     ],
+     "issues": [
+      "fx027.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx030.pdf",
+     "len": 443,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 1.267,
+     "phrase_prob": 0.7802,
+     "patterns": [
+      "это\\s+уже\\s+не\\s+просто\\s+"
+     ]
+    },
+    {
+     "issue": "fx028.pdf",
+     "len": 2806,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.388,
+     "phrase_prob": 0.4042,
+     "patterns": [
+      "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)"
+     ]
+    },
+    {
+     "issue": "fx027.pdf",
+     "len": 1062,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.064,
+     "phrase_prob": 0.4839,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    },
+    {
+     "issue": "fx027.pdf",
+     "len": 3085,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.227,
+     "phrase_prob": 0.4436,
+     "patterns": [
+      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "(без автора)",
+   "window": "2024-H1",
+   "year": 2024,
+   "window_index": 1,
+   "window_start": 1,
+   "score": 0.0997,
+   "score_pct": 10.0,
+   "evidence": -2.201,
+   "matches": 4,
+   "distinct_phrases": 3,
+   "matched_texts": 4,
+   "matched_chars": 7896,
+   "total_texts": 594,
+   "total_chars": 122838,
+   "phrases": [
+    {
+     "pattern": "(?:если\\s+(?:посмотреть|копнуть)\\s+глубже|на\\s+более\\s+глубоком\\s+уровне)",
+     "weight": 70,
+     "super": false,
+     "count": 1,
+     "pages": [
+      101
+     ],
+     "issues": [
+      "fx006.pdf"
+     ]
+    },
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 2,
+     "pages": [
+      30,
+      106
+     ],
+     "issues": [
+      "fx005.pdf",
+      "fx006.pdf"
+     ]
+    },
+    {
+     "pattern": "(?:и\\s+это\\s+)?(?:действительно|крайне)\\s+важно",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      16
+     ],
+     "issues": [
+      "fx004.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx005.pdf",
+     "len": 4012,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.563,
+     "phrase_prob": 0.3628,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    },
+    {
+     "issue": "fx004.pdf",
+     "len": 1676,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.191,
+     "phrase_prob": 0.4525,
+     "patterns": [
+      "(?:и\\s+это\\s+)?(?:действительно|крайне)\\s+важно"
+     ]
+    },
+    {
+     "issue": "fx006.pdf",
+     "len": 1739,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 0.444,
+     "phrase_prob": 0.6092,
+     "patterns": [
+      "(?:если\\s+(?:посмотреть|копнуть)\\s+глубже|на\\s+более\\s+глубоком\\s+уровне)"
+     ]
+    },
+    {
+     "issue": "fx006.pdf",
+     "len": 469,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 0.075,
+     "phrase_prob": 0.5187,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    }
+   ]
+  },
+  {
    "author": "КБ",
    "window": "2024-H1",
    "year": 2024,
@@ -5093,18 +4281,164 @@
    ]
   },
   {
+   "author": "Василий Владимирский",
+   "window": "2024-H2",
+   "year": 2024,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 0.0789,
+   "score_pct": 7.9,
+   "evidence": -2.457,
+   "matches": 2,
+   "distinct_phrases": 2,
+   "matched_texts": 2,
+   "matched_chars": 3849,
+   "total_texts": 99,
+   "total_chars": 128366,
+   "phrases": [
+    {
+     "pattern": "уже\\s+(?:само|сама|сами)\\s+по\\s+себе",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      58
+     ],
+     "issues": [
+      "fx009.pdf"
+     ]
+    },
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      62
+     ],
+     "issues": [
+      "fx011.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx009.pdf",
+     "len": 1133,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.08,
+     "phrase_prob": 0.4801,
+     "patterns": [
+      "уже\\s+(?:само|сама|сами)\\s+по\\s+себе"
+     ]
+    },
+    {
+     "issue": "fx011.pdf",
+     "len": 2716,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.374,
+     "phrase_prob": 0.4076,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "Наталия Осояну",
+   "window": "2024-H2",
+   "year": 2024,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 0.0711,
+   "score_pct": 7.1,
+   "evidence": -2.57,
+   "matches": 4,
+   "distinct_phrases": 2,
+   "matched_texts": 3,
+   "matched_chars": 14254,
+   "total_texts": 28,
+   "total_chars": 68034,
+   "phrases": [
+    {
+     "pattern": "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что",
+     "weight": 60,
+     "super": false,
+     "count": 3,
+     "pages": [
+      34,
+      35,
+      70
+     ],
+     "issues": [
+      "fx008.pdf",
+      "fx009.pdf"
+     ]
+    },
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      81
+     ],
+     "issues": [
+      "fx012.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx009.pdf",
+     "len": 6900,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.684,
+     "phrase_prob": 0.3355,
+     "patterns": [
+      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
+     ]
+    },
+    {
+     "issue": "fx012.pdf",
+     "len": 2656,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.364,
+     "phrase_prob": 0.41,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    },
+    {
+     "issue": "fx008.pdf",
+     "len": 4698,
+     "matches": 2,
+     "distinct": 1,
+     "evidence": -0.04,
+     "phrase_prob": 0.49,
+     "patterns": [
+      "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
+     ]
+    }
+   ]
+  },
+  {
    "author": "Алексей Севериан",
    "window": "2024-H2",
    "year": 2024,
    "window_index": 2,
    "window_start": 7,
-   "score": 0.003,
-   "score_pct": 0.3,
-   "evidence": -5.794,
-   "matches": 33,
-   "distinct_phrases": 9,
-   "matched_texts": 29,
-   "matched_chars": 138880,
+   "score": 0.0002,
+   "score_pct": 0.0,
+   "evidence": -8.498,
+   "matches": 26,
+   "distinct_phrases": 4,
+   "matched_texts": 23,
+   "matched_chars": 109215,
    "total_texts": 95,
    "total_chars": 328923,
    "phrases": [
@@ -5121,55 +4455,15 @@
      ]
     },
     {
-     "pattern": "давайте\\s+разберемся\\s+вместе",
-     "weight": 85,
+     "pattern": "(?:и\\s+)?(?:тут|здесь)\\s+возникает\\s+(?:закономерный\\s+|вполне\\s+естественный\\s+)?вопрос",
+     "weight": 80,
      "super": false,
      "count": 1,
      "pages": [
       91
      ],
      "issues": [
-      "fx010.pdf"
-     ]
-    },
-    {
-     "pattern": "(?:коротко|проще|иными|другими)\\s+говоря",
-     "weight": 80,
-     "super": false,
-     "count": 2,
-     "pages": [
-      70,
-      90
-     ],
-     "issues": [
-      "fx007.pdf",
       "fx012.pdf"
-     ]
-    },
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+",
-     "weight": 80,
-     "super": false,
-     "count": 2,
-     "pages": [
-      69,
-      102
-     ],
-     "issues": [
-      "fx008.pdf",
-      "fx010.pdf"
-     ]
-    },
-    {
-     "pattern": "нельзя\\s+не\\s+упомянуть",
-     "weight": 70,
-     "super": false,
-     "count": 1,
-     "pages": [
-      66
-     ],
-     "issues": [
-      "fx011.pdf"
      ]
     },
     {
@@ -5211,40 +4505,17 @@
      ]
     },
     {
-     "pattern": "в\\s+современном\\s+мире",
-     "weight": 60,
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
      "super": false,
      "count": 2,
      "pages": [
-      100,
-      113
+      69,
+      102
      ],
      "issues": [
+      "fx008.pdf",
       "fx010.pdf"
-     ]
-    },
-    {
-     "pattern": "(?:и\\s+)?(?:тут|здесь)\\s+возникает\\s+(?:закономерный\\s+|вполне\\s+естественный\\s+)?вопрос",
-     "weight": 60,
-     "super": false,
-     "count": 1,
-     "pages": [
-      91
-     ],
-     "issues": [
-      "fx012.pdf"
-     ]
-    },
-    {
-     "pattern": "прежде\\s+чем\\s+(?:двигаться\\s+дальше|перейти\\s+к\\s+)",
-     "weight": 60,
-     "super": false,
-     "count": 1,
-     "pages": [
-      106
-     ],
-     "issues": [
-      "fx008.pdf"
      ]
     }
    ],
@@ -5258,17 +4529,6 @@
      "phrase_prob": 0.3617,
      "patterns": [
       "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
-     ]
-    },
-    {
-     "issue": "fx007.pdf",
-     "len": 6685,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.318,
-     "phrase_prob": 0.5789,
-     "patterns": [
-      "(?:коротко|проще|иными|другими)\\s+говоря"
      ]
     },
     {
@@ -5351,13 +4611,12 @@
     {
      "issue": "fx012.pdf",
      "len": 5407,
-     "matches": 2,
-     "distinct": 2,
-     "evidence": 0.858,
-     "phrase_prob": 0.7022,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": 0.452,
+     "phrase_prob": 0.6112,
      "patterns": [
       "(?:и\\s+)?(?:тут|здесь)\\s+возникает\\s+(?:закономерный\\s+|вполне\\s+естественный\\s+)?вопрос",
-      "(?:коротко|проще|иными|другими)\\s+говоря",
       "возникает\\s+(?:вопрос|вполне\\s+естественный\\s+вопрос|закономерный\\s+вопрос)"
      ]
     },
@@ -5377,11 +4636,11 @@
      "len": 5563,
      "matches": 2,
      "distinct": 2,
-     "evidence": 0.84,
-     "phrase_prob": 0.6985,
+     "evidence": -0.345,
+     "phrase_prob": 0.4145,
      "patterns": [
       "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что",
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
      ]
     },
     {
@@ -5415,17 +4674,6 @@
      "phrase_prob": 0.2925,
      "patterns": [
       "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что"
-     ]
-    },
-    {
-     "issue": "fx008.pdf",
-     "len": 5091,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.492,
-     "phrase_prob": 0.3793,
-     "patterns": [
-      "прежде\\s+чем\\s+(?:двигаться\\s+дальше|перейти\\s+к\\s+)"
      ]
     },
     {
@@ -5485,47 +4733,13 @@
     },
     {
      "issue": "fx010.pdf",
-     "len": 4673,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.887,
-     "phrase_prob": 0.7082,
-     "patterns": [
-      "(?:давайте\\s+)?разберемся(?:(?:\\s+вместе|\\s+в\\s+этом\\s+подробнее)|\\b)",
-      "давайте\\s+разберемся\\s+вместе"
-     ]
-    },
-    {
-     "issue": "fx010.pdf",
-     "len": 4358,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.403,
-     "phrase_prob": 0.4005,
-     "patterns": [
-      "в\\s+современном\\s+мире"
-     ]
-    },
-    {
-     "issue": "fx010.pdf",
      "len": 3859,
      "matches": 1,
      "distinct": 1,
-     "evidence": 0.643,
-     "phrase_prob": 0.6555,
+     "evidence": -0.542,
+     "phrase_prob": 0.3676,
      "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:это|а|но\\s+и)\\s+"
-     ]
-    },
-    {
-     "issue": "fx010.pdf",
-     "len": 4742,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.451,
-     "phrase_prob": 0.3891,
-     "patterns": [
-      "в\\s+современном\\s+мире"
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
      ]
     },
     {
@@ -5549,17 +4763,6 @@
      "patterns": [
       "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что",
       "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
-     ]
-    },
-    {
-     "issue": "fx011.pdf",
-     "len": 4116,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.07,
-     "phrase_prob": 0.5174,
-     "patterns": [
-      "нельзя\\s+не\\s+упомянуть"
      ]
     },
     {
