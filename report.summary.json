@@ -290,7 +290,7 @@
    "fx034.pdf",
    "fx035.pdf"
   ],
-  "total_matches": 178,
+  "total_matches": 174,
   "total_cells": 65
  },
  "cells": [
@@ -302,26 +302,14 @@
    "window_start": 7,
    "score": 1.0,
    "score_pct": 100.0,
-   "evidence": 16.649,
-   "matches": 11,
-   "distinct_phrases": 5,
-   "matched_texts": 9,
-   "matched_chars": 37753,
+   "evidence": 11.518,
+   "matches": 10,
+   "distinct_phrases": 4,
+   "matched_texts": 8,
+   "matched_chars": 32909,
    "total_texts": 38,
    "total_chars": 160338,
    "phrases": [
-    {
-     "pattern": "не просто «описывает исторические события» — это «погружает нас в самую гущу мифологического сознания эпохи»",
-     "weight": 99,
-     "super": true,
-     "count": 1,
-     "pages": [
-      46
-     ],
-     "issues": [
-      "fx023.pdf"
-     ]
-    },
     {
      "pattern": "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
      "weight": 95,
@@ -417,17 +405,6 @@
     },
     {
      "issue": "fx023.pdf",
-     "len": 4844,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 5.131,
-     "phrase_prob": 0.9941,
-     "patterns": [
-      "не просто «описывает исторические события» — это «погружает нас в самую гущу мифологического сознания эпохи»"
-     ]
-    },
-    {
-     "issue": "fx023.pdf",
      "len": 2330,
      "matches": 1,
      "distinct": 1,
@@ -483,143 +460,6 @@
       "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
       "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
       "это\\s+уже\\s+не\\s+просто\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Сергей Карелов",
-   "window": "2024-H2",
-   "year": 2024,
-   "window_index": 2,
-   "window_start": 7,
-   "score": 1.0,
-   "score_pct": 100.0,
-   "evidence": 10.162,
-   "matches": 3,
-   "distinct_phrases": 3,
-   "matched_texts": 2,
-   "matched_chars": 4870,
-   "total_texts": 22,
-   "total_chars": 34868,
-   "phrases": [
-    {
-     "pattern": "не просто «поражение технологии» — это «крах определенного способа мышления»",
-     "weight": 99,
-     "super": true,
-     "count": 1,
-     "pages": [
-      59
-     ],
-     "issues": [
-      "fx011.pdf"
-     ]
-    },
-    {
-     "pattern": "не просто «продолжение классического романа» — это «его переосмысление на новом уровне»",
-     "weight": 99,
-     "super": true,
-     "count": 1,
-     "pages": [
-      60
-     ],
-     "issues": [
-      "fx011.pdf"
-     ]
-    },
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
-     "weight": 55,
-     "super": false,
-     "count": 1,
-     "pages": [
-      85
-     ],
-     "issues": [
-      "fx007.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx007.pdf",
-     "len": 1476,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.151,
-     "phrase_prob": 0.4623,
-     "patterns": [
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
-     ]
-    },
-    {
-     "issue": "fx011.pdf",
-     "len": 3394,
-     "matches": 2,
-     "distinct": 2,
-     "evidence": 11.322,
-     "phrase_prob": 1.0,
-     "patterns": [
-      "не просто «поражение технологии» — это «крах определенного способа мышления»",
-      "не просто «продолжение классического романа» — это «его переосмысление на новом уровне»",
-      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Сергей Карелов",
-   "window": "2025-H2",
-   "year": 2025,
-   "window_index": 2,
-   "window_start": 7,
-   "score": 0.9973,
-   "score_pct": 99.7,
-   "evidence": 5.91,
-   "matches": 2,
-   "distinct_phrases": 2,
-   "matched_texts": 1,
-   "matched_chars": 616,
-   "total_texts": 7,
-   "total_chars": 2746,
-   "phrases": [
-    {
-     "pattern": "не просто «новый инструмент» — это «смена парадигмы»",
-     "weight": 99,
-     "super": true,
-     "count": 1,
-     "pages": [
-      78
-     ],
-     "issues": [
-      "fx021.pdf"
-     ]
-    },
-    {
-     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
-     "weight": 55,
-     "super": false,
-     "count": 1,
-     "pages": [
-      78
-     ],
-     "issues": [
-      "fx021.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx021.pdf",
-     "len": 616,
-     "matches": 2,
-     "distinct": 2,
-     "evidence": 6.039,
-     "phrase_prob": 0.9976,
-     "patterns": [
-      "не просто «новый инструмент» — это «смена парадигмы»",
-      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
-      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
      ]
     }
    ]
@@ -754,6 +594,129 @@
      "phrase_prob": 0.9193,
      "patterns": [
       "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что",
+      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "Сергей Карелов",
+   "window": "2024-H2",
+   "year": 2024,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 0.9829,
+   "score_pct": 98.3,
+   "evidence": 4.051,
+   "matches": 3,
+   "distinct_phrases": 2,
+   "matched_texts": 2,
+   "matched_chars": 4870,
+   "total_texts": 22,
+   "total_chars": 34868,
+   "phrases": [
+    {
+     "pattern": "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
+     "weight": 95,
+     "super": false,
+     "count": 2,
+     "pages": [
+      59,
+      60
+     ],
+     "issues": [
+      "fx011.pdf"
+     ]
+    },
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      85
+     ],
+     "issues": [
+      "fx007.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx007.pdf",
+     "len": 1476,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.151,
+     "phrase_prob": 0.4623,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+"
+     ]
+    },
+    {
+     "issue": "fx011.pdf",
+     "len": 3394,
+     "matches": 2,
+     "distinct": 1,
+     "evidence": 5.211,
+     "phrase_prob": 0.9946,
+     "patterns": [
+      "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "Сергей Карелов",
+   "window": "2025-H2",
+   "year": 2025,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 0.9455,
+   "score_pct": 94.6,
+   "evidence": 2.854,
+   "matches": 2,
+   "distinct_phrases": 2,
+   "matched_texts": 1,
+   "matched_chars": 616,
+   "total_texts": 7,
+   "total_chars": 2746,
+   "phrases": [
+    {
+     "pattern": "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+",
+     "weight": 95,
+     "super": false,
+     "count": 1,
+     "pages": [
+      78
+     ],
+     "issues": [
+      "fx021.pdf"
+     ]
+    },
+    {
+     "pattern": "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
+     "weight": 55,
+     "super": false,
+     "count": 1,
+     "pages": [
+      78
+     ],
+     "issues": [
+      "fx021.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx021.pdf",
+     "len": 616,
+     "matches": 2,
+     "distinct": 2,
+     "evidence": 2.983,
+     "phrase_prob": 0.9518,
+     "patterns": [
+      "уже\\s+не\\s+[^.!?,;\\n]{1,100},?\\s+(?:а|но\\s+и)\\s+",
       "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
      ]
     }
@@ -1134,49 +1097,6 @@
      "phrase_prob": 0.3978,
      "patterns": [
       "(?:на\\s+(?:фундаментальном|концептуальном)\\s+уровне|в\\s+широком\\s+смысле\\s+слова)"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Александр Гранин",
-   "window": "2026-H2",
-   "year": 2026,
-   "window_index": 2,
-   "window_start": 7,
-   "score": 0.5722,
-   "score_pct": 57.2,
-   "evidence": 0.291,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 2156,
-   "total_texts": 20,
-   "total_chars": 32439,
-   "phrases": [
-    {
-     "pattern": "не\\s+только\\s+[^.!?\\n]{1,100},?\\s+но\\s+и\\s+[^.!?\\n]{1,100},?\\s+а\\s+также",
-     "weight": 85,
-     "super": false,
-     "count": 1,
-     "pages": [
-      120
-     ],
-     "issues": [
-      "fx032.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx032.pdf",
-     "len": 2156,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 1.255,
-     "phrase_prob": 0.7781,
-     "patterns": [
-      "не\\s+только\\s+[^.!?\\n]{1,100},?\\s+но\\s+и\\s+[^.!?\\n]{1,100},?\\s+а\\s+также"
      ]
     }
    ]
@@ -2628,6 +2548,49 @@
      "phrase_prob": 0.4485,
      "patterns": [
       "уже\\s+(?:само|сама|сами)\\s+по\\s+себе"
+     ]
+    }
+   ]
+  },
+  {
+   "author": "Александр Гранин",
+   "window": "2026-H2",
+   "year": 2026,
+   "window_index": 2,
+   "window_start": 7,
+   "score": 0.2615,
+   "score_pct": 26.1,
+   "evidence": -1.038,
+   "matches": 1,
+   "distinct_phrases": 1,
+   "matched_texts": 1,
+   "matched_chars": 2156,
+   "total_texts": 20,
+   "total_chars": 32439,
+   "phrases": [
+    {
+     "pattern": "не\\s+только\\s+[^.!?\\n]{1,100},?\\s+но\\s+и\\s+[^.!?\\n]{1,100},?\\s+а\\s+также",
+     "weight": 60,
+     "super": false,
+     "count": 1,
+     "pages": [
+      120
+     ],
+     "issues": [
+      "fx032.pdf"
+     ]
+    }
+   ],
+   "texts": [
+    {
+     "issue": "fx032.pdf",
+     "len": 2156,
+     "matches": 1,
+     "distinct": 1,
+     "evidence": -0.074,
+     "phrase_prob": 0.4814,
+     "patterns": [
+      "не\\s+только\\s+[^.!?\\n]{1,100},?\\s+но\\s+и\\s+[^.!?\\n]{1,100},?\\s+а\\s+также"
      ]
     }
    ]
