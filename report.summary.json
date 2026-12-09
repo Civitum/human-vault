@@ -273,7 +273,6 @@
    "fx015.pdf",
    "fx016.pdf",
    "fx017.pdf",
-   "fx018.pdf",
    "fx019.pdf",
    "fx021.pdf",
    "fx022.pdf",
@@ -291,8 +290,8 @@
    "fx034.pdf",
    "fx035.pdf"
   ],
-  "total_matches": 180,
-  "total_cells": 67
+  "total_matches": 178,
+  "total_cells": 65
  },
  "cells": [
   {
@@ -1135,49 +1134,6 @@
      "phrase_prob": 0.3978,
      "patterns": [
       "(?:на\\s+(?:фундаментальном|концептуальном)\\s+уровне|в\\s+широком\\s+смысле\\s+слова)"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Александра Прохорова",
-   "window": "2025-H1",
-   "year": 2025,
-   "window_index": 1,
-   "window_start": 1,
-   "score": 0.575,
-   "score_pct": 57.5,
-   "evidence": 0.302,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 319,
-   "total_texts": 1,
-   "total_chars": 319,
-   "phrases": [
-    {
-     "pattern": "и\\s+это\\s+невероятно",
-     "weight": 60,
-     "super": false,
-     "count": 1,
-     "pages": [
-      77
-     ],
-     "issues": [
-      "fx018.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx018.pdf",
-     "len": 319,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": 0.318,
-     "phrase_prob": 0.5789,
-     "patterns": [
-      "и\\s+это\\s+невероятно"
      ]
     }
    ]
@@ -2456,49 +2412,6 @@
      "patterns": [
       "(?:стоит|нужно|следует)\\s+(?:понимать|отметить),?\\s+что",
       "это\\s+(?:уже\\s+)?не\\s+просто\\s+[^.!?\\n]{1,150},?\\s+(?:это|а|но\\s+и|а\\s+уже)\\s+"
-     ]
-    }
-   ]
-  },
-  {
-   "author": "Даша Кельн",
-   "window": "2026-H2",
-   "year": 2026,
-   "window_index": 2,
-   "window_start": 7,
-   "score": 0.3281,
-   "score_pct": 32.8,
-   "evidence": -0.717,
-   "matches": 1,
-   "distinct_phrases": 1,
-   "matched_texts": 1,
-   "matched_chars": 2357,
-   "total_texts": 9,
-   "total_chars": 16717,
-   "phrases": [
-    {
-     "pattern": "и\\s+это\\s+невероятно",
-     "weight": 60,
-     "super": false,
-     "count": 1,
-     "pages": [
-      39
-     ],
-     "issues": [
-      "fx032.pdf"
-     ]
-    }
-   ],
-   "texts": [
-    {
-     "issue": "fx032.pdf",
-     "len": 2357,
-     "matches": 1,
-     "distinct": 1,
-     "evidence": -0.109,
-     "phrase_prob": 0.4727,
-     "patterns": [
-      "и\\s+это\\s+невероятно"
      ]
     }
    ]

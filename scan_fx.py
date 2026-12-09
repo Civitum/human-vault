@@ -476,6 +476,18 @@ def dedup_hits(hits):
     return clusters
 
 
+def _window_of(dt, window_months):
+    """Ключ временного окна для окна произвольной длины в месяцах.
+
+    Напр. 3 → квартал («2024-Q1»), 6 → полугодие («2024-H1»), 12 → год («2024-Y1»).
+    """
+    win = (dt['month'] - 1) // window_months + 1
+    tag = {3: 'Q', 6: 'H', 12: 'Y'}.get(window_months, 'W')
+    return {'window': f"{dt['year']}-{tag}{win}",
+            'window_index': win,
+            'window_start': (win - 1) * window_months + 1}
+
+
 def issue_date(inv):
     """Дата выпуска: №1 = январь FIRST_YEAR, далее ежемесячно (12 номеров в год)."""
     num = 0
@@ -490,11 +502,8 @@ def issue_date(inv):
         month = (num - 1) % 12 + 1
     else:
         year, month = FIRST_YEAR, 1
-    win = (month - 1) // WINDOW_MONTHS + 1
-    tag = 'H' if WINDOW_MONTHS == 6 else 'W'
-    return {'num': num, 'year': year, 'month': month,
-            'window_index': win, 'window_start': (win - 1) * WINDOW_MONTHS + 1,
-            'window': f'{year}-{tag}{win}'}
+    wk = _window_of({'year': year, 'month': month}, WINDOW_MONTHS)
+    return {'num': num, 'year': year, 'month': month, **wk}
 
 
 def text_evidence(length, occurrences):
@@ -511,7 +520,7 @@ def text_evidence(length, occurrences):
     return ev
 
 
-def build_summary(hits, issues):
+def build_summary(hits, issues, window_months=WINDOW_MONTHS):
     """Сводка по автору × временному окну.
 
     Оценка строится аддитивно в лог-оддсах (без нетривиального «плато» наверху):
@@ -535,9 +544,10 @@ def build_summary(hits, issues):
         starts = [h['ms'] for h in hs]
         for e in inv['entries']:
             author = (e['author'] or '').strip() or '(без автора)'
-            g = groups.setdefault((author, dt['window']), {
-                'year': dt['year'], 'window_index': dt['window_index'],
-                'window_start': dt['window_start'], 'texts': []})
+            wk = _window_of(dt, window_months)
+            g = groups.setdefault((author, wk['window']), {
+                'year': dt['year'], 'window_index': wk['window_index'],
+                'window_start': wk['window_start'], 'texts': []})
             i = bisect.bisect_left(starts, e['start'])
             j = bisect.bisect_left(starts, e['end'])
             g['texts'].append({'len': e['len'], 'issue': fn, 'hits': hs[i:j]})
@@ -611,7 +621,7 @@ def build_summary(hits, issues):
             'weight_scale': '0..99; logit = ln(вес/(100-вес))',
             'default_weight': DEFAULT_WEIGHT,
             'repeat_cap': REPEAT_CAP,
-            'window_months': WINDOW_MONTHS,
+            'window_months': window_months,
             'len_ref': LEN_REF,
             'char_ref': CHAR_REF,
             'windows': sorted({w for _, w in groups.keys()}),
@@ -621,6 +631,24 @@ def build_summary(hits, issues):
         },
         'cells': cells,
     }
+
+
+def _dump_summary(summary, base, suffix):
+    """Пишет сводку в JSON и CSV рядом с base (например, base+'.summary.json')."""
+    with open(base + suffix + '.json', 'w', encoding='utf-8') as f:
+        json.dump(summary, f, ensure_ascii=False, indent=1)
+    with open(base + suffix + '.csv', 'w', encoding='utf-8', newline='') as f:
+        w = csv.writer(f)
+        w.writerow(['author', 'window', 'year', 'window_index', 'score', 'score_pct',
+                    'evidence', 'matches', 'distinct_phrases', 'matched_texts',
+                    'matched_chars', 'total_texts', 'total_chars', 'top_phrase'])
+        for c in summary['cells']:
+            w.writerow([c['author'], c['window'], c['year'], c['window_index'],
+                        c['score'], c['score_pct'], c['evidence'],
+                        c['matches'], c['distinct_phrases'],
+                        c['matched_texts'], c['matched_chars'],
+                        c['total_texts'], c['total_chars'],
+                        c['phrases'][0]['pattern'] if c['phrases'] else ''])
 
 
 # ------------------------------------------------------------- основной цикл
@@ -744,26 +772,21 @@ def main():
     with open(base + '_authors.html', 'w', encoding='utf-8') as f:
         f.write(render_authors(all_hits, issues))
 
+    with open(base + '_quarters.html', 'w', encoding='utf-8') as f:
+        f.write(render_quarters(all_hits, issues))
+
     summary = build_summary(all_hits, issues)
-    with open(base + '.summary.json', 'w', encoding='utf-8') as f:
-        json.dump(summary, f, ensure_ascii=False, indent=1)
-    with open(base + '.summary.csv', 'w', encoding='utf-8', newline='') as f:
-        w = csv.writer(f)
-        w.writerow(['author', 'window', 'year', 'window_index', 'score', 'score_pct',
-                    'evidence', 'matches', 'distinct_phrases', 'matched_texts',
-                    'matched_chars', 'total_texts', 'total_chars', 'top_phrase'])
-        for c in summary['cells']:
-            w.writerow([c['author'], c['window'], c['year'], c['window_index'],
-                        c['score'], c['score_pct'], c['evidence'],
-                        c['matches'], c['distinct_phrases'],
-                        c['matched_texts'], c['matched_chars'],
-                        c['total_texts'], c['total_chars'],
-                        c['phrases'][0]['pattern'] if c['phrases'] else ''])
+    _dump_summary(summary, base, '.summary')
+    qsummary = build_summary(all_hits, issues, window_months=3)
+    _dump_summary(qsummary, base, '.summary_quarters')
 
     print(f'\nГотово: {out_html} (+{base}.json)')
     print(f'По авторам: {base}_authors.html')
+    print(f'По кварталам: {base}_quarters.html')
     print(f'Сводка: {base}.summary.json, {base}.summary.csv')
+    print(f'Сводка по кварталам: {base}.summary_quarters.json, {base}.summary_quarters.csv')
     print(f'Ячеек (автор×окно): {len(summary["cells"])}, совпадений: {len(all_hits)}')
+    print(f'Ячеек (автор×квартал): {len(qsummary["cells"])}')
 
 # ------------------------------------------------------------- HTML-отчёт
 CSS = """
@@ -777,6 +800,7 @@ CSS = """
     .toc a{display:inline-block;margin:2px 12px 2px 0;color:#245}
     section{margin-bottom:34px}
     h2{background:#dfe7df;padding:8px 14px;border-radius:6px;font-size:16px;border-left:5px solid #40566b;word-break:break-all}
+    h3{font-size:15px;margin:16px 0 4px;color:#234;border-bottom:1px solid #e4dfd2;padding-bottom:4px}
     .cnt{font-weight:normal;color:#567;font-size:14px}
     .card{background:#fff;border:1px solid #ddd8cb;border-radius:8px;padding:12px 16px;margin:10px 0}
     .meta{color:#555;font-size:13px;margin-bottom:8px}
@@ -862,11 +886,10 @@ def _dedup_full(hits):
     return [r for r, _ in out]
 
 
-def render_authors(hits, issues):
-    """Отчёт по авторам: у каждого автора — фразы и цитаты, по убыванию веса.
+def _bin_dedup(hits, issues):
+    """Привязывает совпадения к записям и дедуплицирует внутри записи.
 
-    Без разбивки на временные окна. Автор берётся как автор записи (как в скоринге),
-    перекрывающиеся синонимичные совпадения дедуплицируются.
+    Возвращает список пар (автор_записи, словарь_совпадения).
     """
     finfo = {inv['file']: inv for inv in issues}
     hits_by_file = {}
@@ -874,8 +897,7 @@ def render_authors(hits, issues):
         hits_by_file.setdefault(h['issue_file'], []).append(h)
     for fn in hits_by_file:
         hits_by_file[fn].sort(key=lambda h: h['ms'])
-
-    by_author = {}
+    out = []
     for fn, inv in finfo.items():
         hs = hits_by_file.get(fn, [])
         starts = [h['ms'] for h in hs]
@@ -884,23 +906,63 @@ def render_authors(hits, issues):
             i = bisect.bisect_left(starts, e['start'])
             j = bisect.bisect_left(starts, e['end'])
             for h in _dedup_full(hs[i:j]):
-                by_author.setdefault(author, []).append(h)
+                out.append((author, h))
+    return out
+
+
+def _strength(recs):
+    return sum(SUPER_LOGIT if h.get('super') else logit_w(h['weight']) for h in recs)
+
+
+def _hit_card(h):
+    """Карточка одного совпадения: фраза/паттерн + вес + цитата с подсветкой."""
+    cards = []
+    for pc in h['pieces']:
+        core = pc['text']
+        g0, g1 = pc['g0'], pc['g1']
+        lo = max(0, max(h['ms'], g0) - g0)
+        hi = max(0, min(h['me'], g1) - g0)
+        if hi > lo:
+            out = esc(core[:lo]) + '<mark>' + esc(core[lo:hi]) + '</mark>' + esc(core[hi:])
+        else:
+            out = esc(core)
+        lab = f'<span class="pg">стр. {pc["page"]}, {"лев." if pc["col"]=="L" else "прав."} кол.</span> '
+        cards.append(lab + out)
+    title = ('⭐ ' if h.get('super') else '') + esc(h['pattern'])
+    meta_line = (f'<span class="weight">вес <b>{h["weight"]}</b></span> · '
+                 f'<span class="issue">{esc(h["issue_file"])}</span> · '
+                 f'<i>{esc(h["issue_label"])}</i> · стр. {h["first_page"]}')
+    if h['section']:
+        meta_line += f' · раздел «{esc(h["section"])}»'
+    if h['entry']:
+        meta_line += f' · <span class="entry2">запись «{esc(h["entry"])}»</span>'
+    return (f'<article class="card"><div class="patt">{title}</div>'
+            f'<div class="meta">{meta_line}</div>'
+            f'<div class="quote">{" ".join(cards)}</div></article>')
+
+
+def render_authors(hits, issues):
+    """Отчёт по авторам: у каждого автора — фразы и цитаты, по убыванию веса.
+
+    Без разбивки на временные окна. Автор берётся как автор записи (как в скоринге),
+    перекрывающиеся синонимичные совпадения дедуплицируются.
+    """
+    by_author = {}
+    for author, h in _bin_dedup(hits, issues):
+        by_author.setdefault(author, []).append(h)
 
     if not by_author:
         return ('<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">'
                 '<title>ФантХабар — отчёт по авторам</title><style>' + CSS + '</style></head>'
                 '<body><p class="empty">Совпадений нет.</p></body></html>')
 
-    strength = {}
-    for author, recs in by_author.items():
-        strength[author] = sum(SUPER_LOGIT if h.get('super') else logit_w(h['weight'])
-                               for h in recs)
+    strength = {a: _strength(recs) for a, recs in by_author.items()}
     order = sorted(by_author.keys(), key=lambda a: (-strength[a], a))
 
     total = sum(len(v) for v in by_author.values())
     b = [f'<header><h1>ФантХабар — отчёт по авторам</h1>'
          f'<p>Авторов: {len(order)} · фраз (после дедупликации): {total}</p>'
-         f'<p>Источники: {esc(", ".join(sorted(finfo)))}</p></header>']
+         f'<p>Источники: {esc(", ".join(sorted({h["issue_file"] for h in hits})))}</p></header>']
     b.append('<div class="wrap"><div class="toc"><b>Авторы (по убыванию силы сигнала):</b>')
     for k, a in enumerate(order):
         b.append(f'<a href="#au{k}">{esc(a)} ({len(by_author[a])})</a>')
@@ -913,29 +975,7 @@ def render_authors(hits, issues):
                  f'<span class="cnt">— сила {strength[author]:.2f} · фраз {len(recs)} · '
                  f'уник. {len({h["pattern"] for h in recs})}</span></h2>')
         for h in recs:
-            cards = []
-            for pc in h['pieces']:
-                core = pc['text']
-                g0, g1 = pc['g0'], pc['g1']
-                lo = max(0, max(h['ms'], g0) - g0)
-                hi = max(0, min(h['me'], g1) - g0)
-                if hi > lo:
-                    out = esc(core[:lo]) + '<mark>' + esc(core[lo:hi]) + '</mark>' + esc(core[hi:])
-                else:
-                    out = esc(core)
-                lab = f'<span class="pg">стр. {pc["page"]}, {"лев." if pc["col"]=="L" else "прав."} кол.</span> '
-                cards.append(lab + out)
-            title = ('⭐ ' if h.get('super') else '') + esc(h['pattern'])
-            meta_line = (f'<span class="weight">вес <b>{h["weight"]}</b></span> · '
-                         f'<span class="issue">{esc(h["issue_file"])}</span> · '
-                         f'<i>{esc(h["issue_label"])}</i> · стр. {h["first_page"]}')
-            if h['section']:
-                meta_line += f' · раздел «{esc(h["section"])}»'
-            if h['entry']:
-                meta_line += f' · <span class="entry2">запись «{esc(h["entry"])}»</span>'
-            b.append(f'<article class="card"><div class="patt">{title}</div>'
-                     f'<div class="meta">{meta_line}</div>'
-                     f'<div class="quote">{" ".join(cards)}</div></article>')
+            b.append(_hit_card(h))
         b.append('</section>')
 
     b.append('</div>')
@@ -944,6 +984,58 @@ def render_authors(hits, issues):
              'Перекрывающиеся синонимичные совпадения дедуплицированы (как в скоринге).</footer>')
     return ('<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">'
             '<title>ФантХабар — отчёт по авторам</title><style>' + CSS + '</style></head>'
+            '<body>' + ''.join(b) + '</body></html>')
+
+
+def render_quarters(hits, issues):
+    """Отчёт, аналогичный авторскому, но с группировкой по кварталам (3 мес.).
+
+    Внутри квартала — авторы по убыванию силы сигнала, у автора фразы по убыванию веса.
+    """
+    qgroups = {}
+    for author, h in _bin_dedup(hits, issues):
+        qlab = f'{h["year"]}-Q{(h["month"] - 1) // 3 + 1}'
+        qgroups.setdefault(qlab, {}).setdefault(author, []).append(h)
+
+    if not qgroups:
+        return ('<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">'
+                '<title>ФантХабар — отчёт по кварталам</title><style>' + CSS + '</style></head>'
+                '<body><p class="empty">Совпадений нет.</p></body></html>')
+
+    qorder = sorted(qgroups.keys())
+    total = sum(len(r) for bya in qgroups.values() for r in bya.values())
+    src = sorted({h['issue_file'] for h in hits})
+    b = [f'<header><h1>ФантХабар — отчёт по кварталам</h1>'
+         f'<p>Кварталов: {len(qorder)} · фраз (после дедупликации): {total}</p>'
+         f'<p>Источники: {esc(", ".join(src))}</p></header>']
+    b.append('<div class="wrap"><div class="toc"><b>Кварталы:</b>')
+    for k, q in enumerate(qorder):
+        nphr = sum(len(r) for r in qgroups[q].values())
+        b.append(f'<a href="#q{k}">{esc(q)} ({len(qgroups[q])} авт., {nphr} фраз)</a>')
+    b.append('</div>')
+
+    for k, q in enumerate(qorder):
+        bya = qgroups[q]
+        strength = {a: _strength(recs) for a, recs in bya.items()}
+        order = sorted(bya.keys(), key=lambda a: (-strength[a], a))
+        nphr = sum(len(r) for r in bya.values())
+        b.append(f'<section id="q{k}"><h2>{esc(q)} '
+                 f'<span class="cnt">— авторов {len(bya)} · фраз {nphr}</span></h2>')
+        for author in order:
+            recs = sorted(bya[author],
+                          key=lambda h: (-h['weight'], h['issue_file'], h.get('first_page') or 0))
+            b.append(f'<h3>{esc(author)} '
+                     f'<span class="cnt">— сила {strength[author]:.2f} · фраз {len(recs)}</span></h3>')
+            for h in recs:
+                b.append(_hit_card(h))
+        b.append('</section>')
+
+    b.append('</div>')
+    b.append('<footer>Отчёт по кварталам сформирован scan_fx.py: внутри квартала — авторы '
+             'по убыванию силы сигнала, фразы автора — по убыванию веса. '
+             'Перекрывающиеся синонимичные совпадения дедуплицированы (как в скоринге).</footer>')
+    return ('<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8">'
+            '<title>ФантХабар — отчёт по кварталам</title><style>' + CSS + '</style></head>'
             '<body>' + ''.join(b) + '</body></html>')
 
 
